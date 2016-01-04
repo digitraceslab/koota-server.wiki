@@ -1,0 +1,1 @@
+This is the main documentation of the Koota project.  This repository contains the server, but this wiki also coordinates among all related data collecting projects.

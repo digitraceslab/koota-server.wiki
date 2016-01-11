@@ -17,5 +17,5 @@ To begin, go to [[https://koota.zgib.net/]] and make an account.  Note that acco
 Once you link the device, you should see data points being collected. 
 
 # Viewing data
-Go to the device info page, and you see some basic info, including the most recent raw data.  At the bottom, there are various converters.  Each of these converters reprocesses the raw data into tabular data, which can be downloaded as CSV.
+Go to the device info page, and you see some basic info, including the most recent raw data.  At the bottom, there are various converters.  Each of these converters reprocesses the raw data into tabular data, which can be downloaded as CSV.  If you have a request for other converters or download formats, please let me know.  Converters can be seen in kdata/converter.py
 

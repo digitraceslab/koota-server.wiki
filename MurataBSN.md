@@ -17,15 +17,20 @@ You should try different things and see what works best.  It is unknown how mult
 
 # Configuration
 1) Before proceeding, open this page and the koota device page in browsers.  You won't have internet during configuration!
+
 2) To configure the device, first take off the magnetic backplate and plug it in.  You will see a wifi network `muRata_CFG_xxxxxx`.  Connect to this network with a password of (ask for it).
+
 3) Go to http://192.168.253.1/ in a browser (open in a new tab!)
+
 4) Calibration ("Bed sensor settings")
   * Empty bed calibration - click start, wait one minute.
   * Occupied bed calibration - subject enters bed, click start, wait one minute.
   * TODO: when does calibration need to be repeated?  Does it need recalibration after it has been unplugged for a while?  Also, it works OK even if not calibrated.
+
 5) Network settings
   * Find your wifi network in the bottom list.  Click and enter your password to connect (Note that it doesn't check that the password was correct, so double check)
   * You won't know if the connection was successful until after you reboot.  So, if you don't see data appearing, come back here.
+
 6) Communication settings
   * Cloud mode
   * URL: `http` mode, `nossl.koota.zgib.net`.  TODO: I haven't gotten SSL to work yet.  Maybe we need the server certificates signed by a more important authority.
@@ -33,8 +38,10 @@ You should try different things and see what works best.  It is unknown how mult
   * Node ID: The `device_id` from the koota server - you left the tab open to copy and paste, right?
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360 seconds.  Greatest  report time is every 90 seconds, so the change isn't that much.
   * Apply
+
 7) System info
   * Make sure that the magnetic plate is attached, then click "reboot to complete configuration"
+
 8) Check
   * Connect to your normal internet again.
   * Wait about one minute, then check that data is appearing in your device page.  If not, go back to step 2 and check everything (except calibration).

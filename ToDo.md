@@ -1,9 +1,17 @@
 This is a list of things to do for our server and project.  This page should be used for longer-term, more unstructured tasks, the issue tracker should be used for short or medium term bugs, and current server errors should be sent to rkdarst directly.
 
 # Server
+* Are timezones handled properly in the visualization?  a) raw data page b)...
+* Converters: Add attributes which describe what it does, and have that included on the template page.
+* Split data POST interface and researcher interface backend location.  Don't have server changes make the 
+* Create a test DB for local testing
+* Add CGI path for execution (testing location?)
 
 # Analysis
+* The file `kdata/converter.py` can me moved to koota-analysis, and should be made generally usable, far example a) made useful for off-the-server analysis  b) quick command line interface to downloaded csv/json c) more added d) integrated back to the server
 
 # Devices
 * Explore all [[PurpleRobot]] probes.  What is useful and what isn't?
 * Integrate funf data collection
+* For each device, on its device page, document
+  * the type of data it sends, including an example, and how to be 

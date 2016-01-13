@@ -6,6 +6,8 @@ This is a list of things to do for our server and project.  This page should be 
 * Split data POST interface and researcher interface backend location.  Don't have server changes make the 
 * Create a test DB for local testing
 * Add CGI path for execution (testing location?)
+* View data: limit to certain time ranges
+* Delete own data
 
 # Analysis
 * The file `kdata/converter.py` can me moved to koota-analysis, and should be made generally usable, far example a) made useful for off-the-server analysis  b) quick command line interface to downloaded csv/json c) more added d) integrated back to the server

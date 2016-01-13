@@ -12,6 +12,8 @@ This is a list of things to do for our server and project.  This page should be 
 
 # Devices
 * Explore all [[PurpleRobot]] probes.  What is useful and what isn't?
+  * Compress the PR bluetooth info
+  * What about PR step counter timestamps?  They are not unixtime and restart on each reboot.  How to get real times?  [PR source](https://github.com/cbitstech/Purple-Robot/blob/master/Purple%20Robot/src/edu/northwestern/cbits/purple_robot_manager/probes/builtin/StepCounterProbe.java)
 * Integrate funf data collection
 * For each device, on its device page, document
   * the type of data it sends, including an example, and how to be 

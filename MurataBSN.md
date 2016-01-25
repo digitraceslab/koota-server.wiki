@@ -34,8 +34,9 @@ You should try different things and see what works best.  It is unknown how mult
 6) Communication settings
   * Cloud mode
   * URL: `http` mode, `nossl.koota.zgib.net`.  TODO: I haven't gotten SSL to work yet.  Maybe we need the server certificates signed by a more important authority.
-  * All of these fields don't matter and can be anything, except
+  * All of these fields don't matter and can be anything (such as "x"), except
   * Node ID: The `device_id` from the koota server - you left the tab open to copy and paste, right?
+  * User: Do not use anything real, since it may be stored in the web server log.  For that matter, all fields should be something anonymous. 
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360 seconds.  Greatest  report time is every 90 seconds, so the change isn't that much.
   * Apply
 

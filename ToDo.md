@@ -3,14 +3,15 @@ This is a list of things to do for our server and project.  This page should be 
 # Server
 * Are timezones handled properly in the visualization?  a) raw data page b)...
 * Converters: Add attributes which describe what it does, and have that included on the template page.
-* Split data POST interface and researcher interface backend location.  Don't have server changes make the 
 * Create a test DB for local testing
-* Add CGI path for execution (testing location?)
 * View data: limit to certain time ranges
 * Delete own data
+* + bootstrapify the pages
+* + Add form for paging through data.  default to last page.
 
 # Analysis
 * The file `kdata/converter.py` can me moved to koota-analysis, and should be made generally usable, far example a) made useful for off-the-server analysis  b) quick command line interface to downloaded csv/json c) more added d) integrated back to the server
+* + Create a wiki page documenting analysis tips and tricks.
 
 # Devices
 * Explore all [[PurpleRobot]] probes.  What is useful and what isn't?

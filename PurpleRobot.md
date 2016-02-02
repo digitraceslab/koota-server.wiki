@@ -1,16 +1,31 @@
+# Configuration
 Please go to settings and set these properties:
 
-* Probes configuration: Enable probes: on, then go through and manually disable every probe, then turn on these:
-  * Hardware sensor probes: Location (frequency: 30 min), Step counter.
-  * Device Info&Config: Battery probe, Screen Probe, Device in Use.
-  * External device probes: Wifi Probe (sampling frequency: every 5 min)
-  * You may experiment with any other probes you would like, but consider battery usage.
+* You should do this in a slightly reversed order, to make sure that no data is sent outside of our system (unless you are ok with that...)
+
 * User ID: anything, not used
 * General data upload settings
   * Accept all SSL certificates: false
-  * HTTP upload endpoint: As listed in the server page, `https://data.koota.zgib.net/post/purple/$device_id`
-  * Only use wifi connection: true
+  * HTTP upload endpoint: As listed in the server page, `https://data.koota.cs.aalto.fi/post/purple/$device_id`  (make sure it is http**s**)
+  * Only use wifi connection: true (if you want)
+* Probes configuration:
+  * Enable probes: on, then go through and manually disable every probe, then turn on the ones you need.
+  * See below for information on specific probes that you may want to try out
+  * Here are our suggested probes for general use, if you are not playing with your own data
+    * Hardware sensor probes: Location (frequency: 30 min), Step counter.
+    * Device Info&Config: Battery probe, Screen Probe, Device in Use.
+    * External device probes: Wifi Probe (sampling frequency: every 5 min)
+    * You may experiment with any other probes you would like, but consider battery usage.
 * JSON uploader settings ==> Enable JSON uploader: on
-* User identifier: something random, it is not used
+  * This is what starts sending data.
 * Configuration URL: blank
 * Refresh interval: Never
+
+
+# Notes on probes
+You should try out different probes, and add information on them to this page.  For each probe, we should know a) what raw data looks like  b) privacy considerations (what identifiers are in it)  c) data quantity  d) distributions of typical data.
+
+* BluetoothProbe makes a *huge* amount of data, most of it redundant.  If on, it is over 90% of the data usage, and a lot of it is internally redundant.  With postprocessing to remove redundancies, this can be made much smaller.
+* The WifiProbe is (maybe) 9% of data usage, if it is on.  But this is OK.
+
+

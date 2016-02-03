@@ -28,7 +28,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 3) Go to http://192.168.253.1/ in a browser (open in a new tab!)
 
-3.5) (If you need to upgrade firmware).  Go to the system info page (the last one), go to management, and you will find a way to provide the file via your web browser.  You are updating BSN firmware, *not* BCG firmware.  Make sure that your network connection is good, and you won't lose power or connectivity during the upgrade.  Upload the file, wait, then go back to the beginning after it is done.
+3.5) (If you need to upgrade firmware).  Go to the system info page (the last one), go to management, and you will find a way to upload the new firmware via your web browser.  You are updating BSN firmware, *not* BCG firmware.  Make sure that your network connection is good, and you won't lose power or connectivity during the upgrade.  Upload the file, wait, then go back to the beginning of these instructions after the upgrade is done.
 
 4) Calibration ("Bed sensor settings")  (TODO: recommend calibration be done at the end now)
   * Empty bed calibration - click start, wait one minute.

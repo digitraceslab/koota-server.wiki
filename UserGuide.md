@@ -8,7 +8,7 @@ This project is privacy-sensitive.  Procedures are still being created, but for 
 * Everyone is in the "default group", which provides you the right in the first point above.  See [[PrivacyPolicy]].
 
 # Enrollment
-To begin, go to [[https://koota.zgib.net/]] and make an account.  Note that account emails are not functioning yet.  Once you log in, there is a link for "device list".  Go there, and you can create new devices (which really just prepares the server to receive data from that device, once you configure it separately).  When you go to that device's config page, it will explain how to link it.
+To begin, go to [[https://koota.cs.aalto.fi/]] and make an account.  Note that account emails are not functioning yet.  Once you log in, there is a link for "device list".  Go there, and you can create new devices (which really just prepares the server to receive data from that device, once you configure it separately).  When you go to that device's config page, it will explain how to link it.
 
 # Devices
 Right now, the following devices are available:

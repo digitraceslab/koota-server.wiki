@@ -27,5 +27,5 @@ You should try out different probes, and add information on them to this page.  
 
 * BluetoothProbe makes a *huge* amount of data, most of it redundant.  If on, it is over 90% of the data usage, and a lot of it is internally redundant.  With postprocessing to remove redundancies, this can be made much smaller.
 * The WifiProbe is (maybe) 9% of data usage, if it is on.  But this is OK.
-
+* StepCounterProbe has timestamps that are not in unixtime.  They seem to be increasing at the rate 1/s, but the origin is wrong.  Perhaps the are normalized by boot time, which can be found in RobotHealthProbe.
 

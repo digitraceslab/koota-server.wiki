@@ -20,15 +20,12 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 
 # Configuration
-0) If your particular device's firmware has not been upgraded, do that first.  Download the file before proceeding (a link will be provided to you, sha256sum=`eb7fb685e1b928a8314cfe65d9c801f429a42384e474f352eb72c37a3648c501`).
 
 1) Before proceeding, open this page and the koota device page in browsers.  You won't have internet during configuration!
 
 2) To configure the device, first take off the magnetic backplate and plug it in.  You will see a wifi network `muRata_CFG_xxxxxx`.  Connect to this network with a password of (ask for it).
 
 3) Go to http://192.168.253.1/ in a browser (open in a new tab!)
-
-3.5) (If you need to upgrade firmware).  Go to the system info page (the last one), go to management, and you will find a way to upload the new firmware via your web browser.  You are updating BSN firmware, *not* BCG firmware.  Make sure that your network connection is good, and you won't lose power or connectivity during the upgrade.  Upload the file, wait, then go back to the beginning of these instructions after the upgrade is done.
 
 4) Calibration ("Bed sensor settings")  (TODO: recommend calibration be done at the end now)
   * Empty bed calibration - click start, wait one minute.
@@ -58,7 +55,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 9) Calibrate (if not already done, or if position changes)
    * You can use the same android app as described under "local mode" to connect to the sensor and begin a calibration without going through the configuration process above.  This should be done when the position of the device changes.
    * Also, it is worth checking the signal strength.  The android app (on the settings page) lists the current signal strength (the amount of movement it is detecting).  If this number is not notably higher when the bed is occupied (compared to when it is not occupied), then the sensor should be repositioned and re-calibrated.
-
+   * It may be worth calibrating every so often...
 
 # Local mode and Android app.
 

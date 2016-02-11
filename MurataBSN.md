@@ -38,7 +38,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 6) Communication settings
   * Cloud mode
-  * URL: `https` mode, `ss1.koota.zgib.net` (Note that is SS1, not SSL).
+  * URL: `https` mode, `ss1.koota.cs.aalto.fi` (Note that is SS1, not SSL).
   * All of these fields don't matter and can be anything (such as "x"), except
   * Node ID: The secret `device_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more characters long
   * User: Do not use anything real, since it may be stored in the web server log.  For that matter, all fields should be something anonymous. 

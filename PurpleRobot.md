@@ -6,7 +6,7 @@ Please go to settings and set these properties:
 * User ID: anything, not used
 * General data upload settings
   * Accept all SSL certificates: false
-  * HTTP upload endpoint: As listed in the server page, `https://data.koota.cs.aalto.fi/post/purple/$device_id`  (make sure it is http**s**)
+  * HTTP upload endpoint: As listed in the server page, `https://data.koota.cs.aalto.fi/post/purple/<device_secret_id>` , where `<device_secret_id>` is taken from the config page. (make sure it is http**s**)
   * Only use wifi connection: true (if you want)
 * Probes configuration:
   * Enable probes: on, then go through and manually disable every probe, then turn on the ones you want.

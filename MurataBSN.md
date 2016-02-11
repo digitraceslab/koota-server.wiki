@@ -40,7 +40,7 @@ The best way to test this is with the Android app.  You can use it it to check t
   * Cloud mode
   * URL: `https` mode, `ss1.koota.zgib.net` (Note that is SS1, not SSL).
   * All of these fields don't matter and can be anything (such as "x"), except
-  * Node ID: The `device_id` from the koota server - you left the tab open to copy and paste, right?
+  * Node ID: The secret `device_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more characters long
   * User: Do not use anything real, since it may be stored in the web server log.  For that matter, all fields should be something anonymous. 
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360s=6h.
   * Apply
@@ -51,6 +51,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 8) Check
   * Connect to your normal internet again.
   * Wait about one minute, then check that data is appearing in your device page.  If not, go back to step 2 and check everything (except calibration).
+    * If nothing is there, did you put the device_secret_id into the "node ID" field?
 
 9) Calibrate (if not already done, or if position changes)
    * You can use the same android app as described under "local mode" to connect to the sensor and begin a calibration without going through the configuration process above.  This should be done when the position of the device changes.

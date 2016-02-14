@@ -35,8 +35,10 @@ Go to the device info page, and you see some basic info, including the most rece
 
 * Converters are convenient, but there may be some information in the raw data which is not converted for you.  You should check raw data, and then submit improvements.
 * The web browser view is just for quickly checking data.  You should download the raw data for analysis use.
-* Download is available in CSV and json formats.  Note that some raw data (with newlines in it) may not be representable as CSV.
+* Download is available in CSV and json formats.  Note that some raw data (with newlines in it) may not be representable as CSV and these CSV files will just be corrupt, with no attempt to notice or fix it.
 * When downloading as CSV/JSON, all data subject to the date limits, not just the current page, is downloaded.
 * The data is *not* necessarily ordered correctly.  Data is ordered by the time the packets came in, but not within packets.  You should always sort data by timestamp before using it.
 * Times are in unixtime.
+
+# Analysis hints
 

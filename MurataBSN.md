@@ -40,8 +40,8 @@ The best way to test this is with the Android app.  You can use it it to check t
   * Cloud mode
   * URL: `https` mode, `ss1.koota.cs.aalto.fi` (Note that is SS1, not SSL).
   * All of these fields don't matter and can be anything (such as "x"), except
-  * Node ID: The secret `device_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more characters long
-  * User: Do not use anything real, since it may be stored in the web server log.  For that matter, all fields should be something anonymous. 
+  * Node ID: The `device_secret_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more characters long
+  * User/password: "x" and "x".  Do not use anything real, since it may be stored in the web server log.  For that matter, all fields (except Node ID) should be something anonymous.
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360s=6h.
   * Apply
 

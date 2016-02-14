@@ -1,6 +1,6 @@
 Configuration information for the Murata BSN
 
-[Info from Murata](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h).  We will use the [sca11h](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h/sca11h) in particular.  See these links for what data the sensor should output and technical documentation.
+[Info from Murata](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h).  We will use the [sca11h](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h/sca11h) in particular.  See these links for what data the sensor should output and technical documentation.  [Installation guide](http://www.murata.com/~/media/webrenewal/products/sensor/accel/sca10h_11h/app%202077%20rev1%20sca11h%20installation%20guide%20eng.ashx?la=en-us) (discusses positioning, the configuration instructions are reproduced below).  In general these are all quite technical documents.
 
 # Background
 This node plugs into mains power, connects to your wifi, and uploads data.  It has a magnetic backplate which can be magnetically attached to a metal frame, screwed in, or hold onto a sheet.  If the device starts with the backplate off, it boots into configuration mode, otherwise it starts in operational mode.

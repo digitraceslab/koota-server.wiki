@@ -1,5 +1,8 @@
 This is the user guide for the koota-server system.  One can use this page to learn how to make an account and begin collecting your data.  The server is under active development, so please report problems and send suggestions.
 
+# General idea
+You have many devices that generate data.  To analyze it, you would like for it to be all in one place.  Each of these devices sends data to the server, which stores it sorted by user and by device.  Then, you can download it for analysis after you log in to your user account.  However, raw data is rather messy and requires a lot of work to get it into a usable form. So, the server provides various converters/pre-processers (the terminology is not yet fixed) which convert raw data to an easy-to-analyze-form, such as CSV.  These converters depend on the type of device it is, and have to be written for each individual analysis.
+
 # Privacy
 
 This project is privacy-sensitive.  Procedures are still being created, but for now we can say.

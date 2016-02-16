@@ -31,3 +31,10 @@ You should try out different probes, and add information on them to this page.  
 * The WifiProbe is (maybe) 9% of data usage, if it is on.  But this is OK.
 * StepCounterProbe has timestamps that are not in unixtime.  They seem to be increasing at the rate 1/s, but the origin is wrong.  Perhaps the are normalized by boot time, which can be found in RobotHealthProbe.
 
+# Other notes
+## Application dying
+Note: this section is quite technical and written as notes, not instructions.
+
+We've noticed PR sometimes not sending data.  We are trying to understand what is going on.  It could be that the background service dies.
+* Check app-on time in developer options: turn on developer options (do a web search, click build number 7 times under about phone), under developer options->running services you can see what is running in the background, to see if it dies somehow.  
+

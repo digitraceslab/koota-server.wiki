@@ -1,6 +1,6 @@
 Configuration information for the Murata BSN
 
-[Info from Murata](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h).  We will use the [sca11h](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h/sca11h) in particular.  See these links for what data the sensor should output and technical documentation.  [Installation guide](http://www.murata.com/~/media/webrenewal/products/sensor/accel/sca10h_11h/app%202077%20rev1%20sca11h%20installation%20guide%20eng.ashx?la=en-us) (discusses positioning, the configuration instructions are reproduced below).  In general these are all quite technical documents.
+[Info from Murata](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h).  We will use the [sca11h](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h/sca11h) in particular.  See these links for what data the sensor should output and technical documentation.  [Installation guide](http://www.murata.com/~/media/webrenewal/products/sensor/accel/sca10h_11h/app%202077%20rev1%20sca11h%20installation%20guide%20eng.ashx?la=en-us) (discusses positioning, the configuration instructions are reproduced below).  In general these are all quite technical documents.  You can [download software from their site, too](http://www.murata.com/en-us/products/sensor/accel/sca10h_11h/sca11h#Download%20Software)
 
 # Background
 This node plugs into mains power, connects to your wifi, and uploads data.  It has a magnetic backplate which can be magnetically attached to a metal frame, screwed in, or hold onto a sheet.  If the device starts with the backplate off, it boots into configuration mode, otherwise it starts in operational mode.
@@ -10,8 +10,9 @@ The device has a picture of a person on it.  It should align with the way the pe
 * Attached anywhere to the bed frame, if it is lightweight and not heavily anchored to the ground
 * Attached to the bed frame, close to the person
 * Placed under a mattress, close to the person
-* It is even sensitive enough that it can be placed on top of the bed near the person - however, this is not very practical since it will end up being moved.
-* Magnetically attached to bedsheets.
+* It is even sensitive enough that it can be placed on top of the bed near the person - however, this is not very practical since it may end up being moved.
+* Magnetically attached to bedsheets on the top or sides.
+* The sensor should not directly touch a person or be under them - the only movement should be along the same axis as the person sleeps.
 
 You should try different things and see what works best.  It is unknown how multiple people in a bed will affect things.  Someone should try different positioning to see what signals it can detect.
 
@@ -60,8 +61,13 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 # Local mode and Android app.
 
-If you want, you can communicate with the device with an Android app.  This app is just for demo purposes, and not a finished product, but is still quite useful for testing.  This allows you to see real time data and perform calibrations.  If you don't want to configure your sensor for sending data over the network, you can put it in "local mode" and still use the app.  The android app can be found at URL provided to you (sha256sum: `a72cfae79c3aaedc0182db41e362068776c47913b32b908338d3ef5a46cf21b7`)  Once you start the app, scan for sensors, and play around with it.
+If you want, you can communicate with the device with an Android app.  This app is just for demo purposes, and not a finished product, but is still quite useful for testing.  This allows you to see real time data and perform calibrations.  If you don't want to configure your sensor for sending data over the network, you can put it in "local mode" and still use the app.  The android app can be found at the software download link at the top (from the Murata website).  Once you start the app, scan for sensors, and play around with it.
 
 Note that for the sensor to be found, your wifi network has to allow client-to-client communication and IP broadcast packets.  Most consumer networks should do this, but institutional wifi networks may not (and also, it seems some phones' tethering modes doesn't work).
 
+There is also a Windows GUI available on the Murata website, which is capable of getting raw data from the sensor, that you could analyze yourself.
+
+
+# Notes
+status column: 0=empty, 1=occupied, 2=occupied and awake, 3= sensor overloaded, 4=measured heartrate is close to the maximum heartrate measurable (120 bpm)
 

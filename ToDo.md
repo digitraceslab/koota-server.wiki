@@ -20,3 +20,8 @@ This is a list of things to do for our server and project.  This page should be 
 * Integrate funf data collection
 * For each device, on its device page, document
   * the type of data it sends, including an example, and how to be 
+
+# Research
+* Sleep sensor calibration.  What happens if you don't?
+* Sleep sensor: if things are removed, what Is calibration
+

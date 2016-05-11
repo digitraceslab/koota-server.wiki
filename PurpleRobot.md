@@ -1,15 +1,7 @@
 # Configuration
 Please go to settings and set these properties:
 
-* You should do this in a slightly reversed order, to make sure that no data is sent outside of our system (unless you are ok with that...)
-
-* User ID: anything, not used
-* General data upload settings
-  * Accept all SSL certificates: false
-  * HTTP upload endpoint: As listed in the server page, `https://data.koota.cs.aalto.fi/post/purple/<device_secret_id>` , where `<device_secret_id>` is taken from the config page. (make sure you use http**s**)
-  * Only use wifi connection: true (if you want)
-  * Encrypt data: I don't know what this does, either way data is encrypted using SSL during transport, and this option appears to have no effect on what the server gets.
-* Probes configuration:
+* Probes configuration.  Do this first so that you don't accidentally upload any data!
   * Enable probes: on, then go through and manually disable every probe, then turn on the ones you want.
   * See below for information on specific probes that you may want to try out.
   * Here are our suggested probes for general use.
@@ -17,6 +9,13 @@ Please go to settings and set these properties:
     * Device Info&Config: Battery probe, Screen Probe, Device in Use.
     * External device probes: Wifi Probe (sampling frequency: every 5 min)
   * You may experiment with any other probes you would like, but consider the tradeoffs between data collected, privacy, and battery usage.
+* User ID: anything, not used
+* General data upload settings
+  * Accept all SSL certificates: false
+  * HTTP upload endpoint: As listed in the server page, `https://data.koota.cs.aalto.fi/post/purple/<device_secret_id>` , where `<device_secret_id>` is taken from the config page. (make sure you use http**s**)
+  * Only use wifi connection: true (if you want)
+  * Encrypt data: I don't know what this does, either way data is encrypted using SSL during transport, and this option appears to have no effect on what the server gets.
+
 * JSON uploader settings ==> Enable JSON uploader: on
   * This is what starts sending data.
 * Configuration URL: blank

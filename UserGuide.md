@@ -1,22 +1,26 @@
 This is the user guide for the koota-server system.  One can use this page to learn how to make an account and begin collecting your data.  The server is under active development, so please report problems and send suggestions.
 
+There are several modes of operation.  One is unmanaged, where a person manages their own data collection.  The other is centrally managed, which is like in a research study.  This page describes the self-managed mode, but most principles also apply to the centrally managed operation.  (Both modes can exist at the same time)
+
 # General idea
-You have many devices that generate data.  To analyze it, you would like for it to be all in one place.  Each of these devices sends data to the server, which stores it sorted by user and by device.  Then, you can download it for analysis after you log in to your user account.  However, raw data is rather messy and requires a lot of work to get it into a usable form. So, the server provides various converters/pre-processers (the terminology is not yet fixed) which convert raw data to an easy-to-analyze-form, such as CSV.  These converters depend on the type of device it is, and have to be written for each individual analysis.
+You have many devices that generate data.  To analyze it, you would like for it to be all in one place.  Each of these devices sends data to the server, which stores it sorted by user and by device.  Then, you can download it for analysis after you log in to your user account.  However, raw data is rather messy and requires a lot of work to get it into a more convenient form. So, the server provides various converters/pre-processers (the terminology is not yet fixed) which convert raw data to an easy-to-analyze-form, such as CSV.  These converters depend on the type of device it is, and have to be written for each individual analysis.
 
 # Privacy
 
-This project is privacy-sensitive.  Procedures are still being created, but for now we can say.
-* You have the right to examine your own data on the server, download it, and do your own analysis.  There is no secret data.
+The data is privacy-sensitive.  Data is treated with care.  The converters also provide a way to limit the data that can be seen by others.  For example, if you are in a group for a study, the researchers can only extract the data relevant to that study in a processed, anonymized form.
+
+In general,
+* You have the right to examine your own data on the server, download it, and do your own analysis.  There is no secret data.  See [[PrivacyPolicy]].
 * You may be enrolled in different "research project groups".  A group has its own research goals and privacy procedures, which you will approve separately when you enroll.
-* Everyone is in the "default group", which provides you the right in the first point above.  See [[PrivacyPolicy]].
+* Researchers and the data controllers do *not* have the right to examine raw data, or any data without a purpose.
 
 # Sign up
-To begin, go to [[https://koota.cs.aalto.fi/]] and make an account.  Note that account emails are not functioning yet (but enter one anyway).
+To begin, go to [[https://koota.cs.aalto.fi/]] and make an account.  Note that account emails are not functioning yet (but enter one anyway).  You have a full right to enter anonymous information when creating an account, but that will make it hard to help you.
 
-Once you log in, the only functionality is the device list.  From here, you can add devices, and view device info/config instructions.
+Once you log in, you  can go to your device list.  From here, you can add devices and view device info/config instructions.
 
 # Devices
-A "device" represents one type of input data source, for example an app that records phone activity.  Your account can have multiple devices of the same or different type linked to it.  You add a device to the system, configure the physical device to send data, and then the server collects data.  You can look at the device on the server, see how much data has been collected, and access that data.  If you are involved in research studies, researches will eventually be able to access this data without any personally identifying information (before this happens, you will be able to precisely identify the data the study may access; it will not be automatic).
+A "device" represents one type of input data source, for example an app that records phone activity.  Your account can have multiple devices of the same or different type linked to it.  You add a device to the system, configure the physical device to send data, and then the server collects data.  You can look at the device on the server, see how much data has been collected, and access that data.  If you are involved in research studies, researches will  be able to access this data without any personally identifying information.  This is handled through the converter layer.
 
 Right now, the following devices are available:
 * [[PurpleRobot]] - an android application available on Google Play.  Install it.  A bit hard to configure, since everything must be done manually.

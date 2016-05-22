@@ -1,0 +1,1 @@
+See the github project CxAalto/koota-ios (https://github.com/CxAalto/koota-ios).  This is a self-developed app.  Support for what data can be collected is limited due to iOS privacy/security features.

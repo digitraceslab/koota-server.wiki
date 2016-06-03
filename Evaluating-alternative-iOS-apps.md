@@ -41,3 +41,20 @@ Fetches configuration from endpoint specified. Configuration is formatted as sim
 
 No specific mention of deployment or distribution methods in the documentation.
 
+# AWARE Framework
+
+More or less similar to how we did things in iOS part, but well written and covering more sensors. Data upload scheme is different but seems to be well thought.
+
+## Sensors
+
+A list of sensors and notes for each one is available [on its wiki](https://github.com/tetujin/aware-client-ios/wiki#supported-sensors-and-platform) or [this web page](http://www.awareframework.com/introduction-of-aware-ios-client/).
+
+Bonus: Can remotely ask participants to fill pretty complex [questionnaires](http://www.awareframework.com/development-esms-on-aware-client-ios/). The joining system is similar to ours and uses QR codes.
+
+## Configuration
+
+We have to dig deeper in the server code to see [what is going on under the hood](http://www.awareframework.com/run-a-study-with-aware/) or we can just use their server and flush data to our own every now and then.
+
+## Deployment
+
+Small amount of code needed for a [[DeployGate|Evaluating DeployGate]] distribution is already included in the codebase.

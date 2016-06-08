@@ -14,3 +14,4 @@ This must be done on the dev server for now, dev.koota.zgib.net.
 * https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/utils/SSLManager.java#L36
  * This fails if the register URL does not contain `/index.php` right after the hostname.
 * Verify certificate checksum when first getting it.
+* Check remote config + locking so that it can't be overridden.

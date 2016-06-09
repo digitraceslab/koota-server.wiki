@@ -34,5 +34,6 @@ Aware end:
 * Does it crash often?  How often is data missing?
 * Android app does not run on tablets
 * Would a persistent notification help on Android?  What about wake locks? 
+* Too much data is sent at once: split the data if needed, client or server side.
 
 

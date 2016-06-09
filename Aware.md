@@ -26,9 +26,13 @@ Aware end:
 * https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/utils/SSLManager.java#L36
  * This fails if the register URL does not contain `/index.php` right after the hostname.
 * Verify certificate checksum when first getting it - add sha256 to the QRcode.
-* Check remote config + locking so that it can't be overridden.
+* Locking remote config so it can't be changed
+  * soft-locking: set suggestions, allow to be overridden
+  * hard locking: display active things clearly and why it is set this way.
 * How long does it take for data to first come in?
 * What can cause a device to not send any data after registration?
 * Does it crash often?  How often is data missing?
 * Android app does not run on tablets
 * Would a persistent notification help on Android?  What about wake locks? 
+
+

@@ -14,6 +14,10 @@
 5. Enable some probes.
 6. Wait and see if any data is POSTed.
 
+# iOS
+1. Application name in store: Aware Client iOS
+2. You will be asked to install the client certificate.  It is currently self-signed, so will say that it is untrusted.
+3. ???
 
 # TODO
 Our end:

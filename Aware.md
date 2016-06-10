@@ -35,5 +35,6 @@ Aware end:
 * Android app does not run on tablets
 * Would a persistent notification help on Android?  What about wake locks? 
 * Too much data is sent at once: split the data if needed, client or server side.
+* clearing app data, or even completely uninstalling the app, does not 
 
 

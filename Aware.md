@@ -26,7 +26,6 @@ Our end:
 * Set up experience sampling.
 
 Aware end:
-* the first POST sometimes causes things to crash.  I think this may be somehow related to SSL cert verification.  It uses the same cert for https and MQTT.
 * https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/utils/SSLManager.java#L36
  * This fails if the register URL does not contain `/index.php` right after the hostname.
 * Verify certificate checksum when first getting it - add sha256 to the QRcode.
@@ -39,6 +38,10 @@ Aware end:
 * Android app does not run on tablets
 * Would a persistent notification help on Android?  What about wake locks? 
 * Too much data is sent at once: split the data if needed, client or server side.
+* does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
+
+Done:
+
 * clearing app data, or even completely uninstalling the app, does not 
-
-
+  * solution: remove sdcard `AWARE/` folder.
+* the first POST sometimes causes things to crash.  I think this may be somehow related to SSL cert verification.  It uses the same cert for https and MQTT.

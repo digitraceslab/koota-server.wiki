@@ -45,3 +45,59 @@ Done:
 * clearing app data, or even completely uninstalling the app, does not 
   * solution: remove sdcard `AWARE/` folder.
 * the first POST sometimes causes things to crash.  I think this may be somehow related to SSL cert verification.  It uses the same cert for https and MQTT.
+
+
+# API
+```
+POST https://api.awareframeworkbservice/index/$study_id/$study_key
+body = b'device_id=$device_uid'
+
+body (is actually compacted) =
+[{"sensors":[{"setting":"status_mqtt","value":"true"},
+{"setting":"mqtt_server","value":"api.awareframework.com"},
+{"setting":"mqtt_port","value":"8883"},
+{"setting":"mqtt_keep_alive","value":"600"},
+{"setting":"mqtt_qos","value":"2"},
+{"setting":"status_esm","value":"true"},
+{"setting":"mqtt_username","value":"$device_uuid"},
+{"setting":"mqtt_password","value":"$password"},
+{"setting":"study_id","value":"$study_id"},
+{"setting":"study_start","value":"1465849409281"},
+{"setting":"webservice_server","value":"https:\/\/api.awareframework.com\/index.php\/webservice\/index\/$study_id\/$study_key"},
+{"setting":"status_webservice","value":"true"}]}] 
+
+============
+POST https://api.awareframework.com/index.php/webservice/index/$study_id/$study_key/aware_device/create_table
+body = fields=_id%20integer%20primary%20key%20autoincrement%2Ctimestamp%20real%20default%200%2Cdevice_id%20text%20default%20''%2Cboard%20text%20default%20''%2Cbrand%20text%20default%20''%2Cdevice%20text%20default%20''%2Cbuild_id%20text%20default%20''%2Chardware%20text%20default%20''%2Cmanufacturer%20text%20default%20''%2Cmodel%20text%20default%20''%2Cproduct%20text%20default%20''%2Cserial%20text%20default%20''%2Crelease%20text%20default%20''%2Crelease_type%20text%20default%20''%2Csdk%20integer%20default%200%2Clabel%20text%20default%20''%2CUNIQUE%20(timestamp%2Cdevice_id)&device_id=$device_uid
+
+body = 
+CREATE TABLE IF NOT EXISTS `aware_device` (`_id` int primary key auto_increment, `timestamp` double default 0, `device_id` varchar(150) default '', `board` text default '', `brand` text default '', `device` text default '', `build_id` text default '', `hardware` text default '', `manufacturer` text default '', `model` text default '', `product` text default '', `serial` text default '', `release` text default '', `release_type` text default '', `sdk` int default 0, `label` text default '', UNIQUE (timestamp,device_id))
+
+At this point the study options appear on the dashboard.
+
+If this method is run again with same arguments, it returns null body.
+
+===============
+POST https://api.awareframework.com/index.php/webservice/index/$study_id/$study_key/aware_device/latest
+body = device_id=$device_uid
+
+response = []
+
+===============
+Example of sending data
+
+POST https://api.awareframework.com/index.php/bservice/index/$study_id/$study_key/screen/insert
+body = "data=$urlencoded_json&device_id=%device_uuid"
+
+response = ""  (null body)
+
+=============
+Then doing /latest on same table:
+
+POST  https://api.awareframework.com/index.php/webservice/index/$study_id/$study_key/screen/latest
+body = 'device_id=$device_uuid'
+
+response = [{"timestamp":"1465850014988"}]
+
+
+```

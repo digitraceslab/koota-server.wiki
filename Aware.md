@@ -39,6 +39,11 @@ Aware end:
 * Would a persistent notification help on Android?  What about wake locks? 
 * Too much data is sent at once: split the data if needed, client or server side.
 * does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
+* Can config turn **off** sensors that were on before?
+* Can we make it so that people in a study can edit their settings?
+* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
+  * This deletes data after it is uploaded.  Does it delete if the POST failed?
+* How to delete the /sdcard/AWARE folder when app uninstalled?
 
 Done:
 

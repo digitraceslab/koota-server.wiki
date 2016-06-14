@@ -54,7 +54,17 @@ Done:
 
 # API
 ```
-POST https://api.awareframeworkbservice/index/$study_id/$study_key
+Get study info.  $study_key is the last segment (last `/` to end) of the config URL.
+
+GET https://api.awareframework.com/index.php/webservice/client_get_study_info/$study_key
+
+response = {"study_name":"Test study","study_description":"Testing of AWARE API","researcher_first":"$firstname","researcher_last":"$name","researcher_contact":"$email"}
+
+
+================
+Get config.  This is what comes from the QR code or what is entered manually as AWARE study.
+
+POST https://api.awareframeworkbservice/index.php/webservice/index/$study_id/$study_key
 body = b'device_id=$device_uid'
 
 body (is actually compacted) =
@@ -71,16 +81,18 @@ body (is actually compacted) =
 {"setting":"webservice_server","value":"https:\/\/api.awareframework.com\/index.php\/webservice\/index\/$study_id\/$study_key"},
 {"setting":"status_webservice","value":"true"}]}] 
 
+If len(study_id) > 0, then user modification is not allowed.
+
 ============
+Below is API for sending data.  First `/create_table` is called, then `/latest`, then (if there is new data since the timestamp in /latest) `/insert`.  These three are all called on every sync.
+
 POST https://api.awareframework.com/index.php/webservice/index/$study_id/$study_key/aware_device/create_table
 body = fields=_id%20integer%20primary%20key%20autoincrement%2Ctimestamp%20real%20default%200%2Cdevice_id%20text%20default%20''%2Cboard%20text%20default%20''%2Cbrand%20text%20default%20''%2Cdevice%20text%20default%20''%2Cbuild_id%20text%20default%20''%2Chardware%20text%20default%20''%2Cmanufacturer%20text%20default%20''%2Cmodel%20text%20default%20''%2Cproduct%20text%20default%20''%2Cserial%20text%20default%20''%2Crelease%20text%20default%20''%2Crelease_type%20text%20default%20''%2Csdk%20integer%20default%200%2Clabel%20text%20default%20''%2CUNIQUE%20(timestamp%2Cdevice_id)&device_id=$device_uid
 
 body = 
 CREATE TABLE IF NOT EXISTS `aware_device` (`_id` int primary key auto_increment, `timestamp` double default 0, `device_id` varchar(150) default '', `board` text default '', `brand` text default '', `device` text default '', `build_id` text default '', `hardware` text default '', `manufacturer` text default '', `model` text default '', `product` text default '', `serial` text default '', `release` text default '', `release_type` text default '', `sdk` int default 0, `label` text default '', UNIQUE (timestamp,device_id))
 
-At this point the study options appear on the dashboard.
-
-If this method is run again with same arguments, it returns null body.
+At this point the study options appear on the dashboard.  If this method is run again with same arguments, it returns null body.  The body is not used in the AWARE clients.
 
 ===============
 POST https://api.awareframework.com/index.php/webservice/index/$study_id/$study_key/aware_device/latest
@@ -89,7 +101,7 @@ body = device_id=$device_uid
 response = []
 
 ===============
-Example of sending data
+Example of sending data:
 
 POST https://api.awareframework.com/index.php/bservice/index/$study_id/$study_key/screen/insert
 body = "data=$urlencoded_json&device_id=%device_uuid"

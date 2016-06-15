@@ -29,13 +29,8 @@ Aware end:
 * https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/utils/SSLManager.java#L36
  * This fails if the register URL does not contain `/index.php` right after the hostname.
 * Verify certificate checksum when first getting it - add sha256 to the QRcode.
-* Locking remote config so it can't be changed
-  * soft-locking: set suggestions, allow to be overridden  (this is done when study_id="")
-  * hard locking: display active things clearly and why it is set this way.  (this is done when study_id="$int", but then the user can not see the settings.)
-* What can cause a device to not send any data after registration?
-* Does it crash often?  How often is data missing?
-* Android app does not run on tablets
-* Would a persistent notification help on Android?  What about wake locks? 
+* Show but don't allow edits to configuration when it is locked.
+* Android app does not run on tablets.
 * Too much data is sent at once: split the data if needed, client or server side.
   * Currently a problem for Light Probe and accelerometer.  What other probes does it happen for?
 * does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
@@ -46,6 +41,10 @@ Aware end:
   * In general, things should be reset back to the previous state once app is uninstalled.
 * Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
   * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
+  * Customize notification text to show the study name, if available.
+* Change upload frequency when locked.
+* ESM.
+* Ambient noise plugin.
 
 Done:
 
@@ -54,6 +53,10 @@ Done:
 * the first POST sometimes causes things to crash.  I think this may be somehow related to SSL cert verification.  It uses the same cert for https and MQTT.
 * Can we make it so that people in a study can edit their settings?
   * yes, set study_id="" (null string) and then data can be sent but config is not updated.
+* Locking remote config so it can't be changed.
+  * soft-locking: set suggestions, allow to be overridden  (this is done when study_id="")
+  * hard locking: display active things clearly and why it is set this way.  (this is done when study_id="$int", but then the user can not see the settings.)
+* Would a persistent notification help on Android?  What about wake locks?
 
 # API
 ```

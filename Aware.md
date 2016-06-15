@@ -26,8 +26,6 @@ Our end:
 * Set up experience sampling.
 
 Aware end:
-* https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/utils/SSLManager.java#L36
- * This fails if the register URL does not contain `/index.php` right after the hostname.
 * Verify certificate checksum when first getting it - add sha256 to the QRcode.
 * Show but don't allow edits to configuration when it is locked.
 * Android app does not run on tablets.
@@ -57,6 +55,10 @@ Done:
   * soft-locking: set suggestions, allow to be overridden  (this is done when study_id="")
   * hard locking: display active things clearly and why it is set this way.  (this is done when study_id="$int", but then the user can not see the settings.)
 * Would a persistent notification help on Android?  What about wake locks?
+* (not done, postponed) https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/utils/SSLManager.java#L36
+ * This fails if the register URL does not contain `/index.php` right after the hostname.
+ * Also get_study_info hardcodes a URL.
+
 
 # API
 ```

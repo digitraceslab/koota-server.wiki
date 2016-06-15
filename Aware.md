@@ -30,20 +30,20 @@ Aware end:
  * This fails if the register URL does not contain `/index.php` right after the hostname.
 * Verify certificate checksum when first getting it - add sha256 to the QRcode.
 * Locking remote config so it can't be changed
-  * soft-locking: set suggestions, allow to be overridden
-  * hard locking: display active things clearly and why it is set this way.
-* How long does it take for data to first come in?
+  * soft-locking: set suggestions, allow to be overridden  (this is done when study_id="")
+  * hard locking: display active things clearly and why it is set this way.  (this is done when study_id="$int", but then the user can not see the settings.)
 * What can cause a device to not send any data after registration?
 * Does it crash often?  How often is data missing?
 * Android app does not run on tablets
 * Would a persistent notification help on Android?  What about wake locks? 
 * Too much data is sent at once: split the data if needed, client or server side.
+  * Currently a problem for Light Probe and accelerometer.  What other probes does it happen for?
 * does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
 * Can config turn **off** sensors that were on before?
-* Can we make it so that people in a study can edit their settings?
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
   * This deletes data after it is uploaded.  Does it delete if the POST failed?
 * How to delete the /sdcard/AWARE folder when app uninstalled?
+  * In general, things should be reset back to the previous state once app is uninstalled.
 * Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
   * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
 
@@ -52,7 +52,8 @@ Done:
 * clearing app data, or even completely uninstalling the app, does not 
   * solution: remove sdcard `AWARE/` folder.
 * the first POST sometimes causes things to crash.  I think this may be somehow related to SSL cert verification.  It uses the same cert for https and MQTT.
-
+* Can we make it so that people in a study can edit their settings?
+  * yes, set study_id="" (null string) and then data can be sent but config is not updated.
 
 # API
 ```

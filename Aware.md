@@ -43,6 +43,10 @@ Aware end:
 * (d) Customize notification text to show the study name, if available.
 * (d) Can the remote configuration change the upload frequency when subject is in a study?
 * (d) When you enter config URL, you must exit the app and restart before the UI gets updated with all the remote configuration values.
+* On RKD's device, after light is uploaded, the app stops uploading and notification stays active indefinitely.  Why is this?  RKD hasn't found any tracebacks in logs yet.
+* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
+  * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
+
 
 Probes that are needed/changed:
 * ESM.

@@ -26,21 +26,22 @@ Our end:
 * Set up experience sampling.
 
 Aware end:
-* Verify certificate checksum when first getting it - add sha256 to the QRcode.
-* Show but don't allow edits to configuration when it is locked.
-* Android app does not run on tablets.
+* (d) Verify certificate checksum when first getting it - add sha256 to the QRcode.
+* (d) Show but don't allow edits to configuration when it is locked.
+* (d) Android app does not run on tablets.
 * Too much data is sent at once: split the data if needed, client or server side.
   * Currently a problem for Light Probe and accelerometer.  What other probes does it happen for?
-* does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
-* Can config turn **off** sensors that were on before?
+* (d) does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
+* (d) Can config turn **off** sensors that were on before?
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
   * This deletes data after it is uploaded.  Does it delete if the POST failed?
-* How to delete the /sdcard/AWARE folder when app uninstalled?
+* (d) How to delete the /sdcard/AWARE folder when app uninstalled?
   * In general, things should be reset back to the previous state once app is uninstalled.
-* Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
+  * Could we change to use /sdcard/data/Android/com.aware.phone/ for the databases, if some option is set?
+* (d) Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
   * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
-  * Customize notification text to show the study name, if available.
-* Change upload frequency when locked.
+* (d) Customize notification text to show the study name, if available.
+* (d) Can the remote configuration change the upload frequency when subject is in a study?
 * ESM.
 * Ambient noise plugin.
 

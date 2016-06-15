@@ -44,6 +44,8 @@ Aware end:
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
   * This deletes data after it is uploaded.  Does it delete if the POST failed?
 * How to delete the /sdcard/AWARE folder when app uninstalled?
+* Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
+  * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
 
 Done:
 

@@ -10,7 +10,7 @@
 3 Manual configuration
    *   Go to the bottom and enter the URL from the config into the device study: `https://aware.koota.zgib.net/index.php/aware/v1/$device_secret_id/`.  Note that it is `.zgib.net`.
 4. Configure the MQTT server.  This is opetional for now
-   * server=`aware.koota.zgib.net` (note: must be same as https server), all others default (username=anything, password=anything, keep alive=600, mqtt QoS=2, connection protocol=ssl))
+   * server=`aware.koota.zgib.net` (note: must be same as https server), all others should be automatically configured (username=$public_id, password=$secret_id, keep alive=600, mqtt QoS=2, connection protocol=ssl))
 5. Enable some probes.
 6. Wait and see if any data is POSTed.
 

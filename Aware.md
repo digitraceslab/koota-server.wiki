@@ -42,6 +42,9 @@ Aware end:
   * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
 * (d) Customize notification text to show the study name, if available.
 * (d) Can the remote configuration change the upload frequency when subject is in a study?
+* (d) When you enter config URL, you must exit the app and restart before the UI gets updated with all the remote configuration values.
+
+Probes that are needed/changed:
 * ESM.
 * Ambient noise plugin.
 

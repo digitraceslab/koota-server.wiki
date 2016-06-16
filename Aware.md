@@ -20,12 +20,11 @@
 3. ???
 
 # TODO
-Our end:
+Our server:
 
-* Set up remote config.
 * Set up experience sampling.
 
-Aware end:
+Aware clients:
 * (d) Verify certificate checksum when first getting it - add sha256 to the QRcode.
 * (d) Show but don't allow edits to configuration when it is locked.
 * (d) Android app does not run on tablets.
@@ -46,7 +45,7 @@ Aware end:
 * On RKD's device, after light is uploaded, the app stops uploading and notification stays active indefinitely.  Why is this?  RKD hasn't found any tracebacks in logs yet.
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
   * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
-
+* Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
 
 Probes that are needed/changed:
 * ESM.

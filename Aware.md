@@ -27,7 +27,7 @@ Our server:
 Aware clients:
 * (d) Verify certificate checksum when first getting it - add sha256 to the QRcode.
 * (d) Show but don't allow edits to configuration when it is locked.
-* (d) Android app does not run on tablets.
+* (d) Android app does not run on tablets. (requires back-facing camera)
 * Too much data is sent at once: split the data if needed, client or server side.
   * Currently a problem for Light Probe and accelerometer.  What other probes does it happen for?
 * (d) does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)

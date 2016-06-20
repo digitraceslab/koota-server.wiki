@@ -48,6 +48,7 @@ Aware clients:
 * Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
 * Bluetooth beacons
 * Pluggable/configurable hash algorithms
+* Step counter
 
 Probes that are needed/changed:
 * ESM.

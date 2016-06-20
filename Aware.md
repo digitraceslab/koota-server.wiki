@@ -46,6 +46,8 @@ Aware clients:
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
   * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
 * Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
+* Bluetooth beacons
+* Pluggable/configurable hash algorithms
 
 Probes that are needed/changed:
 * ESM.

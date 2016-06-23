@@ -45,10 +45,13 @@ Aware clients:
 * On RKD's device, after light is uploaded, the app stops uploading and notification stays active indefinitely.  Why is this?  RKD hasn't found any tracebacks in logs yet.
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
   * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
+* General: it doesn't long-term sync.  This point collects info on that.
+  * rkd: When first linked, it synced to battery_charges/latest, after deactivating study and reactiviting (cycling check boxes), it goes all the way to esms/latest and has notification.
 * Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
 * Bluetooth beacons
 * Pluggable/configurable hash algorithms
 * Step counter
+* When the AWARE Android app was updated via Google Play, it lost all configuration settings.
 
 Probes that are needed/changed:
 * ESM.

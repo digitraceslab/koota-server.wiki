@@ -50,8 +50,9 @@ Aware clients:
 * Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
 * Bluetooth beacons
 * Pluggable/configurable hash algorithms
-* Step counter
+* Add step counter probe
 * When the AWARE Android app was updated via Google Play, it lost all configuration settings.
+* Android: if AWARE is force-stopped, then it is no longer an accessibility service.
 
 Probes that are needed/changed:
 * ESM.

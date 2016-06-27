@@ -1,43 +1,68 @@
-
-Our server:
+# Server Todo
 
 * Set up experience sampling.
+* Use the MQTT connection
 
-Aware clients:
-* (d) Verify certificate checksum when first getting it - add sha256 to the QRcode.
+# Clients To-do
+
+
+
+## Android - misc
 * (d) Show but don't allow edits to configuration when it is locked.
-* (d) Android app does not run on tablets. (requires back-facing camera)
-* Too much data is sent at once: split the data if needed, client or server side.
-  * Currently a problem for Light Probe and accelerometer.  What other probes does it happen for?
-* (d) does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
-* (d) Can config turn **off** sensors that were on before?
-* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
-  * This deletes data after it is uploaded.  Does it delete if the POST failed?
-* (d) How to delete the /sdcard/AWARE folder when app uninstalled?
-  * In general, things should be reset back to the previous state once app is uninstalled.
-  * Could we change to use /sdcard/data/Android/com.aware.phone/ for the databases, if some option is set?
-* (d) Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
-  * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
-* (d) Customize notification text to show the study name, if available.
 * (d) Can the remote configuration change the upload frequency when subject is in a study?
-* (d) When you enter config URL, you must exit the app and restart before the UI gets updated with all the remote configuration values.
-* On RKD's device, after light is uploaded, the app stops uploading and notification stays active indefinitely.  Why is this?  RKD hasn't found any tracebacks in logs yet.
-* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
-  * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
+* When the AWARE Android app was updated via Google Play, it lost all configuration settings.
+
+
+## Android - crashing
 * General: it doesn't long-term sync.  This point collects info on that.
   * rkd: When first linked, it synced to battery_charges/latest, after deactivating study and reactiviting (cycling check boxes), it goes all the way to esms/latest and has notification.
 * Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
-* Bluetooth beacons
-* Pluggable/configurable hash algorithms
-* Add step counter probe
-* When the AWARE Android app was updated via Google Play, it lost all configuration settings.
 * Android: if AWARE is force-stopped, then it is no longer an accessibility service.
 
-Probes that are needed/changed:
-* ESM.
-* Ambient noise plugin.
+Debugging info:
+* Go to settings -> developer options -> running services.  Is "Applications" a running service?  This is the accessibility service and I think it triggers the uploads
 
-Done:
+
+
+## Android - security and privacy
+* (d) Verify certificate checksum when first getting it - add sha256 to the QRcode.
+* (d) does AWARE ping oulu server always, regardless of settings (aware-core/src/main/java/com/aware/Aware.java, line 303)
+* (d) How to delete the /sdcard/AWARE folder when app uninstalled?
+  * In general, things should be reset back to the previous state once app is uninstalled.
+  * Could we change to use /sdcard/data/Android/com.aware.phone/ for the databases, if some option is set?
+* Pluggable/configurable hash algorithms
+
+
+
+## Android - web API
+* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
+  * This deletes data after it is uploaded.  Does it delete if the POST failed?
+* (d) Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
+  * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
+* (d) Customize notification text to show the study name, if available.
+* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
+  * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
+
+
+
+## Android - sensors
+* Add step counter probe
+* Bluetooth beacons
+* Ambient noise
+
+
+
+## Android - low priority
+* (d) Can config turn **off** sensors that were on before?
+
+
+
+## iOS to-do
+* Needs to be linkable to other servers
+
+
+
+## Finished To-do
 
 * clearing app data, or even completely uninstalling the app, does not 
   * solution: remove sdcard `AWARE/` folder.
@@ -51,6 +76,13 @@ Done:
 * (not done, postponed) https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/utils/SSLManager.java#L36
  * This fails if the register URL does not contain `/index.php` right after the hostname.
  * Also get_study_info hardcodes a URL.
+* Android app does not run on tablets. (requires back-facing camera)
+* Too much data is sent at once: split the data if needed, client or server side.
+  * Currently a problem for Light Probe and accelerometer.  What other probes does it happen for?
+  * Finished by splitting on the server.
+* When you enter config URL, you must exit the app and restart before the UI gets updated with all the remote configuration values.
+
+
 
 
 # API

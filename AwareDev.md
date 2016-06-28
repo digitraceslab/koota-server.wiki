@@ -31,6 +31,7 @@ Debugging info:
   * In general, things should be reset back to the previous state once app is uninstalled.
   * Could we change to use /sdcard/data/Android/com.aware.phone/ for the databases, if some option is set?
 * Pluggable/configurable hash algorithms
+* AWARE has "automatic plugin downloading".  We need to check that this is secure and can't be triggered insecurely...
 
 
 

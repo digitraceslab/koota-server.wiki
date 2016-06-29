@@ -43,6 +43,8 @@ Debugging info:
 * (d) Customize notification text to show the study name, if available.
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
   * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
+* Upload happens at fixed intervals on the hour.  Randomize this to even out server load.
+  * aware-core/src/main/java/com/aware/Aware.java line 420- 
 
 
 

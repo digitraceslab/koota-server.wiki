@@ -45,6 +45,9 @@ Debugging info:
   * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
 * Upload happens at fixed intervals on the hour.  Randomize this to even out server load.
   * aware-core/src/main/java/com/aware/Aware.java line 420- 
+* Uploads are hard coded at certain minutes of the hour, this doesn't work well with non-deterministic background running.
+* Uploads make too many requests if there is nothing to do.
+
 
 
 

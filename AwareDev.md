@@ -43,6 +43,9 @@ Debugging info:
 * (d) Customize notification text to show the study name, if available.
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
   * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
+* Data is not cleaned for all probes
+  * Currently this is only immediately cleaned for high-frequency probes.
+  * iOS can delete all data immediately regardless of the table type.
 * Upload happens at fixed intervals on the hour.  Randomize this to even out server load.
   * aware-core/src/main/java/com/aware/Aware.java line 420- 
 * Uploads are hard coded at certain minutes of the hour, this doesn't work well with non-deterministic background running.
@@ -54,6 +57,7 @@ Debugging info:
 ## Android - sensors
 * Add step counter probe
 * Bluetooth beacons
+  * Do they work if app is not running in the background?
 * Ambient noise
 
 
@@ -65,6 +69,8 @@ Debugging info:
 
 ## iOS to-do
 * Needs to be linkable to other servers
+* Do bluetooth beacons work if the app is not running in the background?
+* Is data deleted as soon as it is uploaded?
 
 
 

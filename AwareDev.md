@@ -163,7 +163,7 @@ response = [{"timestamp":"1465850014988"}]
 ```
 
 # New API
-This section describes our API improvements.  It is designed to be backwards compatible, just with some extra options that can make Android more like iOS.
+This section describes our API improvements.  It is designed to be backwards compatible, just with some extra options that can make Android more more efficient, safer, and like the iOS client.
 
 Nomenclature: API *v1* is the upstream AWARE API.  API *v1b* is our group's version.
 
@@ -173,7 +173,7 @@ New options in API v1b:
 * These options are not present in the mobile app UI, and can only be set by the server (see below)
 
 
-## 1: create_table: [API v1b: `if webservice_stateless if false`]
+## 1: create_table: [API v1b: `if webservice_stateless is empty/false`]
 ```
 POST {base_url}/{table}/create_table
 Body: {some ALTER TABLE stuff}
@@ -184,7 +184,7 @@ This sends some information about the current database schema, and the server po
 * API v1: Makes the request before syncing data.
 * API v1b: If `webservice_stateless` is true, then skip this step entirely.  Otherwise, do the same as API v1.  With this v1b, the server stores all raw data that is received and it is processed later.
 
-## 2: /latest [API v1b: `if webservice_stateless is false`]
+## 2: /latest [API v1b: `if webservice_stateless is empty/false`]
 ```
 POST {base_url}/{table}/latest
 Body: null or FormEncode(nonce={random data})
@@ -200,7 +200,8 @@ This endpoint returns the latest timestamp on the server.  It is basically the r
 * API v1: Do this step as above.
 * API V1b: If `webservice_stateless` is true, then do not do this step.
 
-## 3: /insert: [API v1b: Run `if count(*) > 0`]
+
+## 3: /insert: [API v1b: Run `if (webservice_only is empty/false) or (count(*) > 0)`.  Meaning, if `webservice_only` is empty, use old behavior.  Otherwise, upload data only if data exists.]
 ```
 POST {base_url}/{table}/insert
 Body: FormEncode(data=JSONencode({json}), nonce={random data})
@@ -213,7 +214,7 @@ Response v1b:
    "double_end_timestamp": {unixtime_ms},
    "double_esm_user_answer_timestamp": {unixtime_ms},
    "nonce": {same random data},
-}
+} ]
 ```
 This is the actual data upload method.  It POSTS formencoded data, of which the `data` key is JSON-encoded rows.  The nonce is returned if it is given by the request.
 * API v1: this data is directly inserted in the database.  The Response is null.

@@ -161,5 +161,77 @@ body = 'device_id=$device_uuid'
 
 response = [{"timestamp":"1465850014988"}]
 
-
 ```
+
+# New API
+This section describes our API improvements.  It is designed to be backwards compatible, just with some extra options that can make Android more like iOS.
+
+Nomenclature: API *v1* is the upstream AWARE API.  API *v1b* is our group's version.
+
+New options in API v1b:
+* `webservice_only` (default false): Means that data is only sent to the server, and is not supposed to be ever stored on the device long-term.
+* `webservice_stateless` (default false): Means that we don't have a two-stage process of `/latest` and `/insert`, and we don't do any `/create_table`.  The phone has to manage sending data without knowing anything from the server.
+* These options are not present in the mobile app UI, and can only be set by the server (see below)
+
+
+## 1: create_table: [API v1b: `if webservice_stateless if false`]
+```
+POST {base_url}/{table}/create_table
+Body: {some ALTER TABLE stuff}
+
+Response: {some ALTER TABLE stuff}
+```
+This sends some information about the current database schema, and the server possibly runs `ALTER_TABLE` if needed to synchronize schemas.  
+* API v1: Makes the request before syncing data.
+* API v1b: If `webservice_stateless` is true, then skip this step entirely.  Otherwise, do the same as API v1.  With this v1b, the server stores all raw data that is received and it is processed later.
+
+## 2: /latest [API v1b: `if webservice_stateless is false`]
+```
+POST {base_url}/{table}/latest
+Body: null or FormEncode(nonce={random data})
+
+Response:
+[ {"timestamp":{unixtime_ms},
+   "double_end_timestamp":{unixtime_ms},
+   "double_esm_user_answer_timestamp":{unixtime_ms},
+   "nonce": {random data}                                [API v1b only]
+} ]
+```
+This endpoint returns the latest timestamp on the server.  It is basically the row in the database with the greatest timestamp.  In AWARE, the name of the returned field depends on what table it is (there is explicit conditionals at every point), but in our server, we return the timestamp in analogy to the `/insert` step.  Also, if the request body contains a nonce, then this is returned as part of the row.  Otherwise, nonce is not there.
+* API v1: Do this step as above.
+* API V1b: If `webservice_stateless` is true, then do not do this step.
+
+## 3: /insert: [API v1b: Run `if count(*) > 0`]
+```
+POST {base_url}/{table}/insert
+Body: FormEncode(data=JSONencode({json}), nonce={random data})
+      {json} = [{ row }, { row } ]
+
+Response v1: null
+
+Response v1b:
+[ {"timestamp": {unixtime_ms},
+   "double_end_timestamp": {unixtime_ms},
+   "double_esm_user_answer_timestamp": {unixtime_ms},
+   "nonce": {same random data},
+}
+```
+This is the actual data upload method.  It POSTS formencoded data, of which the `data` key is JSON-encoded rows.  The nonce is returned if it is given by the request.
+* API v1: this data is directly inserted in the database.  The Response is null.
+* API v1b:  If `webservice_only` is true, then do the below steps.  If not, use the default actions above.
+  * `/insert` only run if data exists (`count(*) > 0`).  If no data exists, then do nothing.
+  * Since we have no timestamps from `/latest`, send ALL the available data to the server.
+  * Delete ALL data from the local database after it is sent.
+  * The server may get duplicate data.  Since timestamps are always ascending, and the order of the data is known, the server can exclude duplicate data later.
+
+## Comments
+* If neither `webservice_only` or `webservice_stateless` are given, behavior should be the same as API v1.
+* API v1b should be implemented by using several conditionals using these variables, using code which is mostly already existing.
+* When these variables are set, the Android behavior should be the same as the iOS behavior.
+* These apps are not available in the mobile application UI.  One of the design criteria of the upstream AWARE is that data is preserved on the device so that researchers can get it off (even if it is being uploaded...).  To maintain upstream compatibility for a possible merge into upstream, these are not presented to the UI, and the server has to enable them.
+* The nonce is included to prevent against replay attacks.  (it is optional, if it is not provided by client the server does nothing).  This *should* not be necessary because TCP + SSL should already do that, and SSL cert pinning should protect against intermediate servers.  Plus, POST is supposed to never be cached.  However, it seemed like the API may have been designed to not trust HTTP requests, so this is added as an option if clients want to use them but has no effect on the server.
+
+## Todo
+* What about data collected *before* the study was started or the device was linked?
+
+

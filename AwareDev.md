@@ -8,16 +8,12 @@
 
 
 ## Android - misc
-* (d) Show but don't allow edits to configuration when it is locked.
 * (d) Can the remote configuration change the upload frequency when subject is in a study?
 * When the AWARE Android app was updated via Google Play, it lost all configuration settings.
 
 
 ## Android - crashing
-* General: it doesn't long-term sync.  This point collects info on that.
-  * rkd: When first linked, it synced to battery_charges/latest, after deactivating study and reactiviting (cycling check boxes), it goes all the way to esms/latest and has notification.
-* Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
-* Android: if AWARE is force-stopped, then it is no longer an accessibility service.
+
 
 Debugging info:
 * Go to settings -> developer options -> running services.  Is "Applications" a running service?  This is the accessibility service and I think it triggers the uploads
@@ -36,19 +32,13 @@ Debugging info:
 
 
 ## Android - web API
-* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
-  * This deletes data after it is uploaded.  Does it delete if the POST failed?
-* (d) Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
-  * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
+
 * (d) Customize notification text to show the study name, if available.
 * aware-core/src/main/java/com/aware/utils/WebserviceHelper.java lines 288
   * This is the condition for cleaning local databases.  Should this be `or`, instead of `and` ?
 * Data is not cleaned for all probes
   * Currently this is only immediately cleaned for high-frequency probes.
   * iOS can delete all data immediately regardless of the table type.
-* Upload happens at fixed intervals on the hour.  Randomize this to even out server load.
-  * aware-core/src/main/java/com/aware/Aware.java line 420- 
-* Uploads are hard coded at certain minutes of the hour, this doesn't work well with non-deterministic background running.
 * Uploads make too many requests if there is nothing to do.
 
 
@@ -93,11 +83,20 @@ Debugging info:
   * Currently a problem for Light Probe and accelerometer.  What other probes does it happen for?
   * Finished by splitting on the server.
 * When you enter config URL, you must exit the app and restart before the UI gets updated with all the remote configuration values.
+* (d) Show but don't allow edits to configuration when it is locked.
+* General: it doesn't long-term sync.  This point collects info on that.
+  * rkd: When first linked, it synced to battery_charges/latest, after deactivating study and reactiviting (cycling check boxes), it goes all the way to esms/latest and has notification.
+* Why do MQTT connections seem sporadic?  (some devices always connect, some do not.)
+* Android: if AWARE is force-stopped, then it is no longer an accessibility service.
+* aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 288
+  * This deletes data after it is uploaded.  Does it delete if the POST failed?
+* (d) Upload notifications do not remove themselves.  aware-core/src/main/java/com/aware/utils/WebserviceHelper.java line 64 for the method that starts them.
+  * Maybe they do remove themselves if upload is successful.  When sync notifications do not go away, does the app crash or stop uploading?
+* Upload happens at fixed intervals on the hour.  Randomize this to even out server load.
+  * aware-core/src/main/java/com/aware/Aware.java line 420- 
+* Uploads are hard coded at certain minutes of the hour, this doesn't work well with non-deterministic background running.
 
-
-
-
-# API
+# Old (upstream) API examples
 ```
 Get study info.  $study_key is the last segment (last `/` to end) of the config URL.
 

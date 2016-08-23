@@ -2,7 +2,7 @@ This privacy policy covers the server is maintained by the Complex Systems Group
 
 ## Basic principles
 1. Sign-up and use of this service is voluntary.
-1. This service can be used independently or as part of a research project.
+1. This service can be used by individuals independently, or as part of a research project.
 1. If used independently, you own all your personal data on this server.
 1. If used as part of a research study, the consent you give as part of that study overrides this privacy policy where applicable.  You can find links to the policies of these studies under your list of groups.
 
@@ -11,12 +11,13 @@ This privacy policy covers the server is maintained by the Complex Systems Group
 1. Various data sources can be linked.  Linking is an explicit action which will describe the type of data collected.
 1. At any point, you have access to the raw data collected on you using the web interface, for your investigation
 1. You may cease data cease data collection at any time by disabling it on your devices or following the instructions in the web interface.
+1. Specific data collected is not listed here, since the data collected depends on what you choose to link.  Information is available when linking data sources, or as part of the research study consent.
 
 ## Primary uses of data
 1. You may download and use your data for whatever purposes you would like.
 1. Data is not shared unless you join a study and give separate consent.
 1. Server administrators do *not* have right to access data for research.
-1. In general, this server stores any data sent to it.  
+1. In general, this server stores any data sent to it.
 
 ## Other uses of data
 1. Data is not linked to any other data without your consent.
@@ -25,19 +26,25 @@ This privacy policy covers the server is maintained by the Complex Systems Group
 
 ## Research studies
 1. Users are organized into study groups.  A person may be a part of various groups, and each study will have its own policy for what how data is handled.  For example, each group will define its own data to be shared, time ranges, data protection practices, data retention, etc.
-1. You may access information about the studies you are involved in under the "studies" page. 
+1. You may see information about the studies on the relevant page once logged in.
 
 ## Secondary data
 1. All access of this server is logged for security purposes, but this is not used for research.
 
 ## Archival
 1. Data is not archived without separate consent.
+1. Data is archived anonymously and it is not possible to identify a person's data for removal once archival occurs.
 1. Should you give consent for archival (only as part of a research study), we will not be able to identify your data even should you request it.
+1. Archival procedures are defined as part of research studies, as defined when consent is given.
 
 ## Removal of data
 1. Should you ask for your data to be removed, please contact the data controller or your research study manager.
 
+## No warranty
+1. There is no warranty for data availability or integrity.
+1. There is no warranty for availability of this service.
+
 ## Contact and questions
-1. Data controller: Richard Darst
+1. Data controller: Richard Darst, Department of Computer Science, Aalto University, Finland.
 1. For any questions concerning independent use of this service, contact the data controller.
-1. For any questions regarding data use within research studies, 
+1. For any questions regarding use within a research study, contact the researcher in charge.

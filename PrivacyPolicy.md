@@ -5,6 +5,7 @@ This privacy policy covers the server is maintained by the Complex Systems Group
 1. This service can be used by individuals independently, or as part of a research project.
 1. If used independently, you own all your personal data on this server.
 1. If used as part of a research study, the consent you give as part of that study overrides this privacy policy where applicable.  You can find links to the policies of these studies under your list of groups.
+1. Thus, when used for research, this service can be seen as a hub which collects data from users and provides it to researchers, enforcing the separate agreements between subjects and researchers and providing a third-party collection and privacy service.
 
 ## Data collected
 1. This service will collect all data sent to it.  Users configure devices to send data, no data is collected automatically or without users explicit action.
@@ -12,16 +13,16 @@ This privacy policy covers the server is maintained by the Complex Systems Group
 1. At any point, you have access to the raw data collected on you using the web interface, for your investigation
 1. You may cease data cease data collection at any time by disabling it on your devices or following the instructions in the web interface.
 1. Specific data collected is not listed here, since the data collected depends on what you choose to link.  Information is available when linking data sources, or as part of the research study consent.
+1. Upon sign-up, you are requested to provide a username and email address.  The username does not have to (and should not) directly identify you.  
 
 ## Primary uses of data
 1. You may download and use your data for whatever purposes you would like.
-1. Data is not shared unless you join a study and give separate consent.
 1. Server administrators do *not* have right to access data for research.
-1. In general, this server stores any data sent to it.
+1. Data is not shared unless you join a study and give separate consent.  Once you are part of a research study, the study administrators will receive the data which you have agreed to.
 
 ## Other uses of data
 1. Data is not linked to any other data without your consent.
-1. Data may be analyzed in bulk for purposes of server administration, for example size of data per user, bandwidth used, etc.
+1. Data may be analyzed in bulk for purposes of server administration, research, and publication, for example size of data per user, bandwidth used, etc.  This will not include individual-level data.
 1. Users should understand that, while sensitive data is not intended to be collected, sensitive data may be inferable from the collected data.
 
 ## Research studies

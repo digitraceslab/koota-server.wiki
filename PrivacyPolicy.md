@@ -1,7 +1,5 @@
 This privacy policy covers data collection service maintained by the Complex Systems Group, Department of Computer Science, Aalto University, https://koota.cs.aalto.fi.  This service is maintained as a research service, providing a secure connection between researchers and research subjects.  It may also be used by people individually, without being a part of a research study.
 
-
-
 ## Basic principles
 1. Sign-up and use of this service is voluntary.
 1. This service can be used by individuals independently, or as part of a research project.

@@ -34,6 +34,7 @@ This privacy policy covers data collection service maintained by the Complex Sys
 
 ## Secondary data
 1. All access of this server is logged for security purposes, but this is not used for research.
+1. Web browser data (cookies) are set only for the functional purposes (logging in, preventing cross-site request forgery security issues, and displaying messages).  In particular, these are not used for any other tracking purpose, long-term or otherwise.  They are only set after you take an action which requires them. 
 
 ## Archival
 1. Data is not archived without separate consent.

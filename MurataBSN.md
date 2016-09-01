@@ -32,6 +32,12 @@ The best way to test this is with the Android app.  You can use it it to check t
   * Empty bed calibration - click start, wait one minute.
   * Occupied bed calibration - subject enters bed, click start, wait one minute.
   * TODO: when does calibration need to be repeated?  Does it need recalibration after it has been unplugged for a while?  Also, it works OK even if not calibrated.
+  * Alternatively: use these manual parameters and don't do calibration.
+    * signal high: 6000
+    * signal low: 300
+    * min amp: 4000
+    * typ amp: 1500
+    * scale: 7
 
 5) Network settings
   * Find your wifi network in the bottom list.  Click and enter your password to connect (Note that it doesn't check that the password was correct, so double check)
@@ -45,6 +51,8 @@ The best way to test this is with the Android app.  You can use it it to check t
   * User/password: "x" and "x".  Do not use anything real, since it may be stored in the web server log.  For that matter, all fields (except Node ID) should be something anonymous.
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360s=6h.
   * Apply
+
+7) Under admin/management, find the place where you configure the wifi region.  Set it to Europe (or whatever your appropriate region is).  This is necessary to connect to some wifi networks. (todo: specify exactly where this is)
 
 7) System info
   * Make sure that the magnetic plate is attached, then click "reboot to complete configuration"

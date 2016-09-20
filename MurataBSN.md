@@ -42,6 +42,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 5) Network settings
   * Find your wifi network in the bottom list.  Click and enter your password to connect (Note that it doesn't check that the password was correct, so double check)
   * You won't know if the connection was successful until after you reboot.  So, if you don't see data appearing, come back here.
+  * You know you got it wrong if a single green light is flashing and the wifi network starts again.
 
 6) Communication settings
   * Cloud mode
@@ -52,7 +53,9 @@ The best way to test this is with the Android app.  You can use it it to check t
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360s=6h.
   * Apply
 
-7) Under admin/management, find the place where you configure the wifi region.  Set it to Europe (or whatever your appropriate region is).  This is necessary to connect to some wifi networks. (todo: specify exactly where this is)
+7) Under admin/management: 
+  * find the place where you configure the wifi region.  Set it to Europe (or whatever your appropriate region is).  This is necessary to connect to some wifi networks. (todo: specify exactly where this is)
+  * Enable OTA updates.  Server: ss1.koota.cs.aalto.fi, username: "x", password: "x".  Apply.
 
 7) System info
   * Make sure that the magnetic plate is attached, then click "reboot to complete configuration"
@@ -78,4 +81,8 @@ There is also a Windows GUI available on the Murata website, which is capable of
 
 # Notes
 status column: 0=empty, 1=occupied, 2=occupied and awake, 3= sensor overloaded, 4=measured heartrate is close to the maximum heartrate measurable (120 bpm)
+
+Single flashing green light=config mode
+
+Second round upgrade: xxx_All_FW.bin (BSN), then Aalto custom DCT firmware (BSN), then turn on OTA mode
 

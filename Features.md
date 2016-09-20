@@ -2,8 +2,8 @@ This lists the basic features of the Koota system, both our own software and sof
 
 # Server
 
-| Item | Status | Notes
-| --- | ---| ---|
+| Feature | Status | Notes
+|---|---|---|
 | User registration | done |
 | User joining groups | done | via code, can be anonymous
 | User device management | done | 
@@ -31,15 +31,18 @@ AWARE is our current Android app.  It is produced by researchers at the Universi
 | Feature | status | notes |
 |---|---|---|
 | Available in play store | pending |
+| Upstream app compatibility | done | Existing app in play store can also be linked
 | Manual installation | done | can be installed by downloading
 | Linking to server | done | By QR code or copying URL
 | Server configuration | done | Studies set default sensors on/off
 | Independent use | done | User can install and adjust data collected themselves, view on server
 | Study use | done | User can install and link to study, no changes allowed
+| Long-term backgrounding | mostly works | Backgrounding via enabling in Accessibility Services.  This is a bit of a stretch, but also allows observation of running applications (optional).  Like all long-term backgrounding, it is a bit delicate.
 | No third-party analytics | done | Upstream aware sends usage information to original authors; this is removed.
 | Efficient upload API | done | Removing unnecessary (for us) communication server
 | Data removal when app uninstalled | done | When app is uninstalled, all data is removed (our contribution)
-| Periodic configuration updating | pending | Client periodically updates its own configuration
+| Periodic configuration updating | pending | Client periodically updates its own configuration.
+
 
 | Sensor | status | notes |
 |---|---|---|
@@ -73,20 +76,27 @@ Wifi | upstream | Nearby wifi access points
 # AWARE (iOS)
 The iOS version of Aware, but a completely different code (so the app is fundamentally different).  It is written by a researcher at Keio University.  We have.
 
-Collectible data can be seen here: http://www.awareframework.com/introduction-of-aware-ios-client/.  It is much more restricted than Android due to iOS's design, and it is more difficult to keep it running in the background.
 
 | Feature | status | notes |
 |---|---|---|
 App store installation - upstream | done | Upstream app can be install and linked, slightly less data security
 Manual installation | difficult | Manual installation requires jailbreaking or physical cable connection to developer's computer
 
+| Sensor | status | notes |
+|---|---|---|
+| Basic sensors | | Basic sensors can be seen here: http://www.awareframework.com/introduction-of-aware-ios-client/.  Note that just because something is listed here does not mean that it has parity with Android.
+| Communication | not possible | Records not possible due to iOS security and privacy emphasis
+| Long-term backgrounding | roughly works | Works as long as app not removed from background.  Long-term backgrounding is difficult on iOS (and any mobile device).
 
 
 # Purple Robot
 This is an Android app created by some people at Northwestern University.  https://tech.cbits.northwestern.edu/purple-robot/
 
+| Feature | status | notes |
+|---|---|---|
 Linking | done | by entering device ID and configuration URL
 Data collection | done | works
+Long-term backgrounding | mostly works | Backgrounding via persistent notification.  Different phones have greatly different support for this, and there is not much to do if a phone decides to save power.
 
 List of sensors not included, but there are many.  All the standard Android possibilities, and more high-level data manipulations.
 

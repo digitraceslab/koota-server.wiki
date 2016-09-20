@@ -1,4 +1,4 @@
-This lists the basic features of the Koota system, both our own software and software which we interface with.  Many people have contributed to all the different parts of this system
+This lists the basic features of the Koota system, both our own software and software which we interface with.  Many people have contributed to all the different parts of this system.  This lists what is currently possible and some future plans.
 
 # Server
 

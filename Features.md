@@ -30,9 +30,9 @@ AWARE is our current Android app.  It is produced by researchers at the Universi
 
 | Feature | status | notes |
 |---|---|---|
-| Available in play store | pending |
+| Available in play store | queued |
 | Upstream app compatibility | done | Existing app in play store can also be linked
-| Manual installation | done | can be installed by downloading
+| Manual installation | done | can be installed by downloading .apk file
 | Linking to server | done | By QR code or copying URL
 | Server configuration | done | Studies set default sensors on/off
 | Independent use | done | User can install and adjust data collected themselves, view on server
@@ -81,14 +81,15 @@ The iOS version of Aware, but a completely different code (so the app is fundame
 | Feature | status | notes |
 |---|---|---|
 App store installation - upstream | done | Upstream app can be install and linked, slightly less data security
-App store installation | pending | Currently investigating if we need our own app in the App store or can use
+Improvements to app | pending | Soon App Store app will be improved with our required changes.
 Manual installation | difficult | Manual installation requires jailbreaking or physical cable connection to developer's computer
+| Long-term backgrounding | roughly works | Works as long as app not removed from background.  Long-term backgrounding is difficult on iOS (and any mobile device).
 
 | Sensor | status | notes |
 |---|---|---|
 | Basic sensors | | Basic sensors can be seen here: http://www.awareframework.com/introduction-of-aware-ios-client/.  Note that just because something is listed here does not mean that it has parity with Android.
 | Communication | not possible | Records not possible due to iOS security and privacy emphasis
-| Long-term backgrounding | roughly works | Works as long as app not removed from background.  Long-term backgrounding is difficult on iOS (and any mobile device).
+
 
 
 # Purple Robot
@@ -101,6 +102,11 @@ Data collection | done | works
 Long-term backgrounding | mostly works | Backgrounding via persistent notification.  Different phones have greatly different support for this, and there is not much to do if a phone decides to save power.
 
 List of sensors not included, but there are many.  All the standard Android possibilities, and more high-level data manipulations.
+
+
+
+# Funf (Android)
+Funf is a framework for Android sensing.  It was used by DTU.  There are not many ready-made apps available for linking.  However, one (old) app in the Play Store, Funf-Journal, is linked, and this can be easily extended to other Funf-based apps.
 
 
 

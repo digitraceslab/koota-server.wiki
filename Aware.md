@@ -9,8 +9,9 @@ AWARE is an app which collects information form smartphones.  There is both an i
    * Click the QR button at the very top menu bar.  Scan the QR code.  You have to tap on the screen to make it register. After the QR scan has been read, a window is prompted about the Study Information, click "Sign up!".
    * Manual configuration: If there are any problems, use these steps instead.
      * Go to the bottom and enter the URL from the config into the device study: `https://aware.koota.zgib.net/index.php/aware/v1/$device_secret_id/`.  Note that it is `.zgib.net`.
-5. Enable some probes.  If you are part of a study, this is done automatically, and if required it is locked and you can't change it.
-6. Click the manual upload button in the app and check that data is sent to the server. 
+5. Check that you have joined a study from "AWARE study". It is below the list of sensors.
+6. Enable some sensors.  If you are part of a study, this is done automatically, and if required it is locked and you can't change it.
+7. Click the manual upload button in the app and check that data is sent to the server. 
 
 ## Uninstallation
 * You can just uninstall the app, and all data collection will stop.
@@ -25,8 +26,9 @@ AWARE is an app which collects information form smartphones.  There is both an i
    * Click the QR button at the very top menu bar.  Scan the QR code. Tap on "tap to join study" at the bottom of the screen to join the study. After the QR scan has been read, a window is prompted about the Study Information, click "Join".
    * Manual configuration: If there are any problems, use these steps instead.
      * Go to the bottom and enter the URL from the config into the device study: `https://data.koota.cs.aalto.fi/index.php/aware/v1/$device_secret_id/`.
-5. If you are part of a study, everything is set automatically.
-   * Enable some probes.  If you are part of a study, this is done automatically, and if required it is locked and you can't change it.
-6. Click the manual upload button in the app and check that data is sent to the server.
+5. Check that you have joined a study from "AWARE study". It is below the list of sensors.
+6. If you are part of a study, everything is set automatically.
+   * Enable some sensors.  If you are part of a study, this is done automatically, and if required it is locked and you can't change it.
+7. Click the manual upload button in the app and check that data is sent to the server.
 
 

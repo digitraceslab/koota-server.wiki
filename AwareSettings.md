@@ -1,0 +1,142 @@
+# Config examples
+
+Example of settings
+```
+{
+    "aware_config": {
+        "sensors": {
+            "expiration_time": 600,
+            "frequency_accelerometer": 200000,
+            "frequency_applications": 30,
+            "frequency_bluetooth": 300,
+            "frequency_clean_old_data": 4,
+            "frequency_light": 60000000,
+            "frequency_location_gps": 1200,
+            "frequency_location_network": 1200,
+            "frequency_proximity": 60000000,
+            "frequency_webservice": 60,
+            "frequency_wifi": 600,
+            "min_gps_accuracy": 0,
+            "min_network_accuracy": 0,
+            "status_accelerometer": true,
+            "status_applications": true,
+            "status_battery": true,
+            "status_bluetooth": false,
+            "status_calls": true,
+            "status_communication": true,
+            "status_crashes": true,
+            "status_keyboard": false,
+            "status_light": true,
+            "status_location_gps": true,
+            "status_location_network": true,
+            "status_messages": true,
+            "status_notifications": true,
+            "status_proximity": true,
+            "status_screen": true,
+            "status_wifi": true,
+            "unlocked": false,
+            "webservice_wifi_only": true
+        }
+    },
+    "aware_study": {
+        "researcher_contact": "contact",
+        "researcher_first": "firstname",
+        "researcher_last": "lastname",
+        "study_description": "description here",
+        "study_name": "description"
+    }
+}
+```
+
+Example of scheduling:
+```
+{
+    "schedule_NAME": [
+        {
+            "package": "com.aware.phone",
+            "schedule": {
+                "action": {
+                    "class": "ACTION_AWARE_QUEUE_ESM",
+                    "extras": {
+                        "esm": [
+                            {
+                                "esm": {
+                                    "esm_instructions": "How many stars do you feel like answering?",
+                                    "esm_replace_queue": true,
+                                    "esm_submit": "Submit",
+                                    "esm_title": "Test of ESM star scale",
+                                    "esm_type": 4
+                                }
+                            }
+                        ]
+                    },
+                    "type": "broadcast"
+                },
+                "schedule_id": "ask_stars",
+                "trigger": {
+                    "hour": [
+                        10,
+                        12,
+                        14,
+                        16,
+                        18,
+                        20,
+                        22
+                    ]
+                }
+            }
+        },
+        {
+            "package": "com.aware.phone",
+            "schedule": {
+                "action": {
+                    "class": "ACTION_AWARE_QUEUE_ESM",
+                    "extras": {
+                        "esm": [
+                            {
+                                "esm": {
+                                    "esm_instructions": "How many stars do you feel like answering?",
+                                    "esm_likert_max": 6,
+                                    "esm_replace_queue": true,
+                                    "esm_submit": "Submit",
+                                    "esm_title": "Test of ESM star scale",
+                                    "esm_type": 4
+                                }
+                            },
+                            {
+                                "esm": {
+                                    "esm_instructions": "answer yes or no randomly.",
+                                    "esm_radios": [
+                                        "yes",
+                                        "no"
+                                    ],
+                                    "esm_submit": "OK",
+                                    "esm_title": "Yes or no?",
+                                    "esm_type": 2
+                                }
+                            }
+                        ]
+                    },
+                    "type": "broadcast"
+                },
+                "schedule_id": "ask_random",
+                "trigger": {
+                    "random_intervals": {
+                        "N": 24,
+                        "end": [
+                            22,
+                            0
+                        ],
+                        "min": 15,
+                        "start": [
+                            10,
+                            0
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}
+```
+

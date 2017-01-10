@@ -30,42 +30,53 @@ You should always use the anonymous account for collecting data, and the real ac
 Once you log in, you can go to your device list.  From here, you can add devices and view device info/config instructions.
 
 # Devices
-A "device" represents one type of input data source, for example an app that records phone activity.  Your account can have multiple devices of the same or different type linked to it.  You add a device to the system, configure the physical device to send data, and then the server collects data.  You can look at the device on the server, see how much data has been collected, and access that data.  If you are involved in research studies, researches will  be able to access this data without any personally identifying information.  This is handled through the converter layer.
+A "device" represents one type of input data source, for example an app that records phone activity.  Your account can have multiple devices of the same or different type linked to it.  You add a device to the system, configure the source to send data, and then the server collects data.  You can look at the device on the server, see how much data has been collected, and access that data.  If you are involved in research studies, researches will  be able to access this data after it is passed through converters to provide a privacy filter.
 
 In the device list page, there is a "create device" link.  If you go there, you can **create a new device** and specify the following options:
-* Name: something useful for you
+* Name: something for you to tell the devices apart (example: main phone, nexus 5)
 * Device type: The type of data it is.  Must be set correctly
-* Usage: Set to "primary personal device" if the data belongs to you as a person.  It is OK to have multiple primary devices of the same type.  (For example, if you have a phone that is yours, and a tablet that is yours, and the data of both fully represents you).  Secondary device would mean that that the data represents you, but you are not the only user of the device (shared phone/tablet, for example) or the data is much less important.  "Test device" is obvious, and "other" could be used for anything else. 
+* Usage: Set to "primary personal device" if the data belongs to you as a person.  It is OK to have multiple primary devices of the same type.  (For example, if you have a phone that is yours, and a tablet that is yours, and the data of both fully represents you).  Secondary device would mean that that the data represents you, but you are not the only user of the device (shared phone/tablet, for example) or the data is much less important.  "Test device" is obvious, and "other" could be used for anything else.  The most important practical concern is this: when doing research, both primary and secondary devices are used in studies, the others are not.
+
+An important note: **one data source = one server device**.  Use different devices on the server to keep your data logical.
+
+There are two views of the device: data view and config view.  The config view has information on how to set up the data collection, which usually points back to this wiki.
+
 
 Right now, the following devices are available:
 * [[PurpleRobot]] - an android application available on Google Play.  Install it and follow the instructions on the  config screen of the device.  This app is a bit hard to configure, since everything must be done manually.
+* [[Aware]] - another android app.
 * [[MurataBSN]] (bed sensor node) - a device which you attach to your bed, which can monitor the times you sleep.
-* [[iOS]] - our own apple application (not ready yet)
-* Android - our own android application (not ready yet)
 * [[FunfJournal]] - (Android) The application Funf Journal on the Google Play store.  This is under development.  Could be applicable to other Funf apps (it is a general framework).
-* [[WebSurveys]] - Digital survey version of PHQ9, GAD7, PSS, CFQ, and sleep patterns.
+* [[WebSurveys]] - Surveys.
 
 Devices we may add in the future:
 * Capture of data (via APIs) from other web services
 * Fitness trackers
 
-You may create as many devices as you would like.  For example, if you have multiple Android devices, you should create multiple virtual devices on the server.  Also, you may create extra server devices if you would like to logically separate the data from the same physical device - just re-configure it.  For example, you can create an initial sleep sensor device while you are testing it, then another one once your primary research begins and you have decided on your final settings.  If you moved your sleep sensor to different positions on the bed, that could also be different devices.  Just think about what will make your analysis easiest in the future.  **If you are involved in a research study, they will have details about your devices**.
+You may create as many devices as you would like.  For example, if you have multiple Android devices, you should create multiple virtual devices on the server.  Also, you may create extra server devices if you would like to logically separate the data from the same physical device - just re-configure it.  For example, you can create an initial sleep sensor device while you are testing it, then another one once your primary research begins and you have decided on your final settings.  If you moved your sleep sensor to different positions on the bed, that could also be different devices.  Just think about what will make your analysis easiest in the future.  **If you are involved in a research study, they will have more strict details about how devices should be configured on the server**
 
 Once you link the device, you should see data points being collected.  You should verify this by seeing the most recent packet arrivals.
 
 # Viewing data
-Go to the device info page, and you see some basic info, including the most recent raw data.  At the bottom, there are various converters.  Each of these converters reprocesses the raw data into tabular data, which can be downloaded as CSV, json, and in the future other formats.  These exist for two reasons: (1) convenience, so that you don't have to do basic reprocessing yourself, and (2) to preserve privacy.  Researchers don't get access to raw data, only "privacy-preserving" data that comes through a converter.
-
-The json-lines format has one line (\n separated) per table row in json format (for line-by-line analysis).  If you need other converters or download formats, please request it using the issue tab in GitHub or email *    *. The code of some converters can be seen in kdata/converter.py
+Go to the device info page, and you see some basic info, including the most recent raw data.  At the bottom, there are various converters.  Each of these converters reprocesses the raw data into tabular data, which can be downloaded as CSV, json, and other formats.  These exist for two reasons: (1) convenience, so that you don't have to do basic reprocessing yourself, and (2) to preserve privacy.  Researchers don't get access to raw data, only "privacy-preserving" data that comes through a converter.
 
 * Converters are convenient, but there may be some information in the raw data which is not converted for you.  You should check raw data, and then submit improvements.
-* The web browser view is just for quickly checking data.  You should download the raw data for analysis use.
-* Download is available in CSV and json formats.  Note that some raw data (with newlines in it) may not be representable as CSV and these CSV files will just be corrupt, with no attempt to notice or fix it.
-* When downloading as CSV/JSON, it returns all data subject to the start/end time, not just the current page.
-* The data is *not* necessarily ordered correctly.  Data is ordered by the time the packets came in, but not within packets.  You should always sort data by timestamp before using it.  (the server doesn't yet try to sort huge amounts of data).
+* The web browser view is just for quickly checking data.  You should download the raw data for analysis.
+* The data is *not* necessarily ordered correctly.  Data is ordered by the time the packets came in, but not within packets.  You should always sort data by timestamp before using it.
 * Timestamps are unixtime.
 * When data is downloaded, it is streamed to the web browser for efficiency.
+* Time selection range is not exact.
+* Extra URL options
 * Sometimes data is corrupt or the converter makes an error.  The server is designed to handle this, but it can't automatically fix everything.  The solution is that it ignores the bad data, but continues.  At the end of processing, it provides a list of the errors and counts.  Someone with access to raw data needs to investigate and see if the converter can be improved, or if data is just bad.  You need to be able to look at the raw data and converter together to do this.
+* When downloading the data, it returns all data subject to the start/end time, not just the current page.
+* It is very easy to add a new converter, just make a request.  The code of some converters can be seen in kdata/converter.py
+
+Formats:
+* CSV: Regular old CSV format.  Easy to use  Note that raw data with newlines in them is not representable as CSV and these CSV files will just be corrupt, with no attempt to notice or fix it.
+* JSON: One file with one giant JSON array in it.  You have to figure it out yourself.
+* JSON-lines: One file with each line a separate JSON array.
+* sqlite: A sqlite dump of the data.  This can be imported directly into sqlite, if that interests you.
+* Other: making a converter is very easy, as long as it can be done as an on-line operation (as in, not requiring all data to be loaded at once).  Just make a request.
 
 
 # Feedback

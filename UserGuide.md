@@ -1,23 +1,31 @@
 This is the User Guide for the koota-server system.  You can use this guide to learn what is the koota-server system, what data does it collect, how to make an account, and what to do to begin collecting your data.  The server is under active development, so please report problems and send suggestions using the GitHub Issues tab.
 
-There are several modes of operation.  One is "unmanaged", where a person manages their own data collection.  The other is "centrally managed", which is the one used in a research study.  This page describes the self-managed mode, but most principles also apply to the centrally managed operation. Both modes can exist at the same time.
+There are several modes of operation.  One is "independent", where a person manages their own data collection and uses their own data.  The other is in a study, where the user is part of a research study and some other researchers can access the data which is specified by the study.  This page describes the independent case, but most principles also apply to the centrally managed operation. Both modes can exist at the same time.
 
 # General idea
-Koota is a server that allows you to collect personal data from different devices, such as android phones, iphones, digital surveys, and bed sensors. You can have as many devices as you want to generate data. Koota gathers all the data in one place, facilitating the analysis.  
-Once you add a device, it sends data to the server, which stores it sorted by user and by device.  Then, you can download it for analysis after you log in to your user account.  However, raw data is rather messy and requires a lot of work to get it into a more convenient form. So, the server provides various converters/pre-processers (the terminology is not yet fixed) which convert raw data to an easy-to-analyze-form, such as CSV.  These converters depend on the type of device it is, and have to be written for each individual analysis.
+Koota is a server that allows you to collect data from different devices, such as android phones, iphones, digital surveys, and bed sensors. You can have as many devices as you want to generate data. Koota gathers all the data in one place, facilitating the analysis.
+
+Once you add a device, it sends data to the server, which stores it sorted by user and by device.  Then, you can download it for analysis after you log in to your user account.  However, raw data is rather messy and requires a lot of work to get it into a more convenient form. So, the server provides various converters (pre-processers) which convert raw data to an easy-to-analyze-form, such as CSV.  These converters depend on the type of device it is, and have to be written for each individual analysis.  They also manage privacy, and serve to filter the data available in studies.
 
 # Privacy
 
-The data is privacy-sensitive.  Therefore, data is treated with care. Each person decides what to share and by setting up a device, the person accepts the privacy policy of koota server and of the specific device that was configured. 
-If you are not part of a study group, the data can only be seen by you. However, if you are part of one or more study groups, the group researchers can have access to the anonymized version of the data. In this case, the anonymization is defined by each group and by signing up to the group, you accept its terms and conditions. Each group has its own level of limitation to the data that has been shared. In addition, the converters also provide a way to limit the data that can be seen by others.  For example, if you are in a group for a study on bed sensors, the researchers can only extract the data relevant to that study in a processed, anonymized form; they cannot extract information about other devices that you have set up. 
+The data is privacy-sensitive.  Therefore, data is treated with care. Each person decides what to share and by setting up a device.  Data is not shared with anyone unless you are part of a study.  You can see the studies you are a part of.
+
+If you are not part of a study group, the data can only be seen by you. However, if you are part of one or more study groups, the group researchers of that group can have access to the anonymized version of the data. In this case, the data and anonymization is defined by each group and by signing up to the group, you accept its terms and conditions. Each group has its own level of limitation to the data that has been shared. In addition, the converters also provide a way to limit the data that can be seen by others.  For example, if you are in a group for a study on bed sensors, the researchers can only extract the data relevant to that study in a processed, anonymized form; they cannot extract information about other devices that you have set up.
+
+The [[PrivacyPolicy]] defines the default service and privacy terms for the independent case.
 
 In general,
-* You have the right to examine your own data on the server, download it, and do your own analysis.  There is no secret data. The management of these data is your own responsibility.  See [[PrivacyPolicy]].
+* You have the right to examine your own data on the server, download it, and do your own analysis.  There is no secret data. The management of these data is your own responsibility.
 * You may be enrolled in different "research project groups".  A group has its own research goals and privacy procedures, which you will approve separately when you enroll.
-* Researchers and the data controllers do *not* have the right to examine raw data, or any data without a purpose.
+* Researchers and the data controllers do *not* have the right to examine raw data, or any data until you have agreed separately.
 
 # Sign up
-To begin, go to [[https://koota.cs.aalto.fi/]] and make an account.  Note that account emails are not functioning yet (but enter one anyway).  You have a full right to enter anonymous information when creating an account, but that will make it hard to help you.
+To begin, go to [[https://koota.cs.aalto.fi/]] and make two accounts account:
+- One anonymous account.  Use a username which means nothing.  The registration page lists a suggestion.  Use a fake email address, such as $username@example.com.
+- One real account, for researcher data sharing.
+
+You should always use the anonymous account for collecting data, and the real account for researcher purposes (getting data from the whole group).
 
 Once you log in, you can go to your device list.  From here, you can add devices and view device info/config instructions.
 

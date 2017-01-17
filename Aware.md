@@ -47,3 +47,7 @@ Note: these instructions may not be correct!
 7. Click the manual upload button in the app and check that data is sent to the server.
 
 
+# References
+* Aware project: http://www.awareframework.com/
+  * Upstream code is linked there.
+* The Koota android aware-client repo:  https://github.com/CxAalto/aware-client

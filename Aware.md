@@ -46,6 +46,18 @@ Note: these instructions may not be correct!
    * Enable some sensors.  If you are part of a study, this is done automatically, and if required it is locked and you can't change it.
 7. Click the manual upload button in the app and check that data is sent to the server.
 
+# Troubleshooting
+In general, for all of these moblie apps, running in the background is a big problem.  Phones are designed to be very conservative in battery consumption, and that includes killing anything that misbehaves.
+
+## Android
+* Is it on in accessibility services?  This is the master switch to keep it running, and the way it tricks Android into not killing it.
+* Enable developer mode (Settingss -> About -> Software information -> more - > click build number seven times).  Go back to main settings screen, and now there is a developer options at the bottom.  Go into there.  See "running services".  Is Aware running, and has it been running since the last startup?
+* Get an Android error log.  This is done by turning on USB debugging and using the `adb` tool.  You can find instructions on the internet  Reproduce the problem, and see if the log says anything.
+* The raw databases can be seen by using 
+* The admins can help with all of these steps, they aren't hard but they aren't obvious, and they have a lot of experience debugging the app!
+
+## iOS
+* The app needs to stay running in the background, meaning you can't kill it from the recent apps tabs.  This is just the way iOS works - if it is removed from there, app is gone.
 
 # References
 * Aware project: http://www.awareframework.com/

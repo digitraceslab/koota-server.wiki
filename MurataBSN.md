@@ -99,6 +99,12 @@ There is also a Windows GUI available on the Murata website, which is capable of
 We haven't tested the Windows application, and we have had mixed results with the app.
 
 
+# Troubleshooting
+* After turning on, does one green light flash slowly, or does the yellow light NOT flash sometimes (once per minute or as often as data is set to upload?), or does it go to the config mode even when the magnetic back is on?  If these are true, then it can't connect to your wifi network.  Check those settings.
+* Is data not arriving on the server?  Is the node ID set properly?
+* Is remote calibration not working?  Is the node name set properly?  Is firmware upgrade turned on?
+* If you can't otherwise see data, contact the admins, they may be able to check if server has a problem.
+
 
 # Notes
 Data meanings:  status column: 0=empty, 1=occupied, 2=occupied and awake, 3= sensor overloaded, 4=measured heartrate is close to the maximum heartrate measurable (120 bpm)

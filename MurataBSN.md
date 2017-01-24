@@ -24,7 +24,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 1) Before proceeding, open this page and the koota device page (with the secret_id) in browser tabs.  You won't have internet during configuration!
 
-2) To configure the device, first take off the magnetic backplate and plug it in.  You will see a wifi network `muRata_CFG_xxxxxx`.  Connect to this network with a password of (ask for it).
+2) To configure the device, first take off the magnetic backplate and plug it in.  You will see a wifi network `muRata_CFG_xxxxxx`.  Connect to this network with a password, which you can find in the [Installation guide](http://www.murata.com/~/media/webrenewal/products/sensor/accel/sca10h_11h/app%202077%20rev1%20sca11h%20installation%20guide%20eng.ashx?la=en-us).
 
 3) Go to http://192.168.253.1/ in a browser (open in a new tab!)
 

@@ -1,5 +1,7 @@
 # Config examples
 
+Aware docs on ESM: http://www.awareframework.com/esm/
+
 Example of settings
 ```
 {

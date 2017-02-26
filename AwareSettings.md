@@ -3,6 +3,22 @@
 Aware docs on ESM: http://www.awareframework.com/esm/
 
 Example of settings
+Geofence:
+```
+{
+   "aware_config": {
+      "sensors": {
+         location_geofence: "60.166616,24.943245,300 rect,60.168959,24.947429,60.166457,24.952528"
+      }
+   }
+}
+
+or, for example:
+location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,24.821774"
+
+```
+
+Basic study config:
 ```
 {
     "aware_config": {

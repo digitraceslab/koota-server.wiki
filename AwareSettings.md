@@ -2,8 +2,20 @@
 
 Aware docs on ESM: http://www.awareframework.com/esm/
 
-Example of settings
-Geofence:
+## Example of different sensors:
+```
+{
+    "sensors": {
+        "status_battery": true,
+        "status_scree": true,
+        "status_location_gps": true,
+        "status_location_network": true
+    }
+}
+```
+
+
+## Geofence example
 ```
 {
    "aware_config": {
@@ -18,7 +30,7 @@ location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,2
 
 ```
 
-Basic study config:
+## Basic study config:
 ```
 {
     "aware_config": {

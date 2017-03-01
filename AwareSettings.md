@@ -122,6 +122,7 @@ location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,2
             "schedule": {
                 "action": {
                     "class": "ACTION_AWARE_QUEUE_ESM",
+                    "intent_action": "ACTION_AWARE_QUEUE_ESM",
                     "extras": {
                         "esm": [
                             {

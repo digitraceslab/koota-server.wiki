@@ -172,3 +172,78 @@ location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,2
 }
 ```
 
+## General format for schedules
+
+```
+{
+    "schedule_$NAME": [
+     $schedule_object,
+     $schedule_object,
+     ...
+    ]
+}
+```
+```
+$schedule_object =
+        {
+            "package": "com.aware.phone",
+            "schedule": {
+                "action": {
+                    "class": "ACTION_AWARE_QUEUE_ESM",
+                    "intent_action": "ACTION_AWARE_QUEUE_ESM",
+                    "extras": $extras_rows,
+                    "type": "broadcast"
+                },
+                "schedule_id": "ask_random",
+                "trigger": {
+                    $triggers
+                }
+            }
+        }
+```
+Format for $extras_rows.  Note: Koota converts this into [{"extra_key": key, "extra_value": value}, ...] automatically, Aware does *not* use it in the form below.
+```
+$extras_rows = {
+"key": "value"
+}
+```
+Format to make an ESM:
+```
+$extras_rows = {
+                        "esm": [
+                            {
+                                "esm": {
+                                    "esm_instructions": "How many stars do you feel like answering?",
+                                    "esm_likert_max": 6,
+                                    "esm_replace_queue": true,            # if True, remove previous unanswered ESMs.
+                                                                          # these three only for first notification.
+                                    "esm_notification_timeout": 1800      # seconds, remove notification
+                                    "esm_expiration_threshold": 1800      # seconds, expire ESM.
+                                    "esm_submit": "Submit",
+                                    "esm_title": "Test of ESM star scale",
+                                    "esm_type": 4
+                                }
+                            },
+                            ...,
+                            ...
+                        ]
+                    }
+```
+Format for trigger:
+```
+                "trigger": {
+                    "random_intervals": {
+                        "forward_time": seconds,     # compute timestamps this far forward in future.
+                        "N": 24,
+                        "end": [
+                            22,
+                            0
+                        ],
+                        "min": 15,
+                        "start": [
+                            10,
+                            0
+                        ]
+                    }
+                }
+```

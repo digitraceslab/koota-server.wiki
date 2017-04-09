@@ -3,14 +3,17 @@
 Aware docs on ESM: http://www.awareframework.com/esm/
 
 ## Example of different sensors:
+Note: When you add values to the "extra" freeform text box, *everything* must be in an "aware_config" outer key.  This is missing from some of the examples below.
 ```
-{
+{"aware_config":
+  {
     "sensors": {
         "status_battery": true,
         "status_scree": true,
         "status_location_gps": true,
         "status_location_network": true
     }
+  }
 }
 ```
 

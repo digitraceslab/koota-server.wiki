@@ -1,6 +1,8 @@
 # Config examples
 
-Aware docs on ESM: http://www.awareframework.com/esm/
+- List of Aware settings [1, always up to date from aware-client](https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/Aware_Preferences.java)
+- List of Aware settings [2, shorter from aware-server](https://github.com/denzilferreira/aware-server/blob/master/aware_dashboard.sql#L297)
+- Aware docs on ESM: http://www.awareframework.com/esm/
 
 ## Example of different sensors:
 Note: When you add values to the "extra" freeform text box, *everything* must be in an "aware_config" outer key.  This is missing from some of the examples below.

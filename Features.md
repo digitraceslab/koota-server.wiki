@@ -26,7 +26,7 @@ This lists the basic features of the Koota system, both our own software and sof
 
 
 # AWARE (android)
-AWARE is our current Android app.  It is produced by researchers at the University of Oulu, with modifications by us.  Where possible, we send modifications to upstream and keep in sync, however we need to maintain our own branch in order to ensure data security.  https://awareframework.com, https://github.com/denzilferreira/aware-client
+AWARE is our current Android app.  It is produced by researchers at the University of Oulu, with modifications by us.  Where possible, we send modifications to upstream and keep in sync, however we need to maintain our own branch in order to ensure data security.  Most features are from them.  https://awareframework.com, https://github.com/denzilferreira/aware-client
 
 | Feature | status | notes |
 |---|---|---|
@@ -34,14 +34,15 @@ AWARE is our current Android app.  It is produced by researchers at the Universi
 | Upstream app compatibility | done | Existing app in play store can also be linked
 | Manual installation | done | can be installed by downloading .apk file
 | Linking to server | done | By QR code or copying URL
-| Server configuration | done | Studies set default sensors on/off
+| Server configuration | done | Studies set default sensors on/off and do any other configuration.
 | Independent use | done | User can install and adjust data collected themselves, view on server
 | Study use | done | User can install and link to study, no changes allowed
 | Long-term backgrounding | mostly works | Backgrounding via enabling in Accessibility Services.  This is a bit of a stretch, but also allows observation of running applications (optional).  Like all long-term backgrounding, it is a bit delicate.
 | No third-party analytics | done | Upstream aware sends usage information to original authors; this is removed.
 | Efficient upload API | done | Removing unnecessary (for us) communication server
 | Data removal when app uninstalled | done | When app is uninstalled, all data is removed (our contribution)
-| Periodic configuration updating | pending | Client periodically updates its own configuration
+| Periodic configuration updating | upstream | Client periodically updates its own configuration
+| ESMs | upstream | See the ESMs section. |
 
 For list of sensors from upstream, see http://www.awareframework.com/sensors/.  The list is copied here for convenience.
 
@@ -76,7 +77,6 @@ Wifi | upstream | Nearby wifi access points
 
 # AWARE (iOS)
 The iOS version of Aware, but a completely different code (so the app is fundamentally different).  It is written by a researcher at Keio University.  We have worked on various improvements.  https://github.com/tetujin/aware-client-ios
-
 
 | Feature | status | notes |
 |---|---|---|
@@ -123,6 +123,20 @@ Remote calibration | done |  Can poll for new calibration parameters (note: this
 
 
 
+# Surveys / ESM
+Koota has support for taking surveys and storing
+
+| Feature | status | notes |
+|---|---|---|
+Defining surveys | done | Python classes define arbitrary surveys and are completely programmable
+Recurring surveys | done | Subjects can visit link multiple times to answer questions repeatedly
+Notification about surveys | possible | Eventually, we can email or notify subjects to take their surveys
+In-app surveys | testing | Aware has some support for experience sampling surveys, but it will require some work to get this working at large scale.
+| Aware Android ESM |  testing | Works, configuration is a bit weird, but it can be done.  Scheduled times or random times. |
+| Aware iOS ESM | unknown | Didn't have support a year ago, not sure the current status. Recommend way involved own programming. |
+
+
+
 # Other sites (Social media)
 Many sites provide a public API for data harvesting.  A user links their account via Oauth, which authorizes our server to collect data on behalf of that user.  The data which can be collected varies greatly by site, as does the ability of us to use that data for research.  Some data requires extra permissions which may be provided for consumer sites, but not for research-oriented uses.
 
@@ -136,19 +150,10 @@ Automatic data collection | pending |  Data collection script is not yet automat
 |---|---|---|
 Facebook | done | Can link and collect basic profile information and social network among people who have linked.  Extra data could be collected with extra permissions from Facebook, but it is difficult to get that for research.
 Twitter | done | Entire API is usable by anyone, but users must carefully check the terms of service
-Instagram | done, not usable | We can link, however to for large-scale research we need extra Instagram permissions, which seems unlikely for researche purposes
+Instagram | done, not usable | We can link, however to for large-scale research we need extra Instagram permissions, which seems unlikely for researcher purposes
+| Google/gmail | possible | Open API | 
 Other sites |  | Other sites are possible and relatively straightforward if a suitable API exists.
 
-
-# Surveys
-Koota has support for taking surveys and storing
-
-| Feature | status | notes |
-|---|---|---|
-Defining surveys | done | Python classes define arbitrary surveys and are completely programmable
-Recurring surveys | done | Subjects can visit link multiple times to answer questions repeatedly
-Notification about surveys | possible | Eventually, we can email or notify subjects to take their surveys
-In-app surveys | perhaps possible | Aware has some support for experience sampling surveys, but it will require some work to get this working at large scale.
 
 
 # Manual data upload

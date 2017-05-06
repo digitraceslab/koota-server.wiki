@@ -29,53 +29,53 @@ The best way to test this is with the Android app.  You can use it it to check t
 3) Go to http://192.168.253.1/ in a browser (open in a new tab!)
 
 4) Network settings
-  * **Node name**: The `device_secret_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more hex characters long
-  * Find your wifi network in the list of networks.  Click and enter your password to connect (Note that it doesn't check that the password was correct, so double check).
-  * You won't know if the connection was successful until after you reboot.  So, if you don't see data appearing, come back here and check again.
-  * You know you got it wrong if a single green light is flashing (this means config mode) and the built-in wifi hotspot starts again.  (In summary: it defaults to config mode if it can't connect to a wifi network)
-  * Apply
+   * **Node name**: The `device_secret_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more hex characters long
+   * Find your wifi network in the list of networks.  Click and enter your password to connect (Note that it doesn't check that the password was correct, so double check).
+   * You won't know if the connection was successful until after you reboot.  So, if you don't see data appearing, come back here and check again.
+   * You know you got it wrong if a single green light is flashing (this means config mode) and the built-in wifi hotspot starts again.  (In summary: it defaults to config mode if it can't connect to a wifi network)
+   * Apply
 
 5) Communication settings
-  * Cloud mode
-  * URL: `https` mode, `ss1.koota.cs.aalto.fi` (Note that is SS1, not SSL).
-  * All of these fields don't matter and can be anything (such as "x"), except
-  * Network id: "x" (this is not used but must be entered)
-  * **Node ID**: The `device_secret_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more hex characters long
+   * Cloud mode
+   * URL: `https` mode, `ss1.koota.cs.aalto.fi` (Note that is SS1, not SSL).
+   * All of these fields don't matter and can be anything (such as "x"), except
+   * Network id: "x" (this is not used but must be entered)
+   * **Node ID**: The `device_secret_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more hex characters long
   * User/password: "x" and "x".  Do not use anything real, since it is stored elsewhere.  For that matter, all fields (except Node ID) should be something anonymous.
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360s=6h.
   * Apply
 
 6) System info -> Management:
-  * WLAN country code: Set it to Europe (or your region).  This is necessary to connect to some wifi networks.
-  * *Optional* (you will receive instructions on if you should do this): Enable Automatic firmware update.  Server: ss1.koota.cs.aalto.fi, username: "x", password: "x".  This will allow the server to change your calibration parameters, but is not quite as secure as the sending of the data.
-  * Apply
+   * WLAN country code: Set it to Europe (or your region).  This is necessary to connect to some wifi networks.
+   * *Optional* (you will receive instructions on if you should do this): Enable Automatic firmware update.  Server: ss1.koota.cs.aalto.fi, username: "x", password: "x".  This will allow the server to change your calibration parameters, but is not quite as secure as the sending of the data.
+   * Apply
 
 7) Reboot to finish first phase
-  * Make sure that the magnetic plate is attached, then click "System Info -> reboot to complete configuration" 
-  * Look at the server to see if any data comes in.  Data should come in every 60 seconds.  If it doesn't, do troubleshooting (see below).  You can check the things above, mainly checking on wifi configuration, node name, node ID, WLAN country code.
-  * (Summary: check if if sends data)
+   * Make sure that the magnetic plate is attached, then click "System Info -> reboot to complete configuration" 
+   * Look at the server to see if any data comes in.  Data should come in every 60 seconds.  If it doesn't, do troubleshooting (see below).  You can check the things above, mainly checking on wifi configuration, node name, node ID, WLAN country code.
+   * (Summary: check if if sends data)
 
 8) End of first phase
-  * You are now done with most of the setup.
-  * Begin placing the sensor into its final place.  You want to get it placed properly for the calibration.
-  * Power off the sensor.  Take off the magnetic backplate, plug in the sensor, then put the backplate on again and place the sensor into the final position.  You want it in its final position with backplate on, but you want to start it without the backplate so that it goes into config mode.  (Summary: go back into config mode)
+   * You are now done with most of the setup.
+   * Begin placing the sensor into its final place.  You want to get it placed properly for the calibration.
+   * Power off the sensor.  Take off the magnetic backplate, plug in the sensor, then put the backplate on again and place the sensor into the final position.  You want it in its final position with backplate on, but you want to start it without the backplate so that it goes into config mode.  (Summary: go back into config mode)
 
 
 9) Calibration. ("Bed sensor settings" tab)
-  * Empty bed calibration - click start, wait one minute.
-  * Occupied bed calibration - subject enters bed, stays as motionless as possible, click start, wait one minute.  Yes, it is a bit hard to stay motionless while clicking the button.  Do your best.
-  * Alternatively: use these manual parameters and don't do calibration.
-    * signal high: 6000
-    * signal low: 300
-    * min amp: 4000
-    * typ amp: 1500
-    * scale: 7
+   * Empty bed calibration - click start, wait one minute.
+   * Occupied bed calibration - subject enters bed, stays as motionless as possible, click start, wait one minute.  Yes, it is a bit hard to stay motionless while clicking the button.  Do your best.
+   * Alternatively: use these manual parameters and don't do calibration.
+     * signal high: 6000
+     * signal low: 300
+     * min amp: 4000
+     * typ amp: 1500
+     * scale: 7
   * You can recalibrate at any time.
 
 
 10) Check again
-  * Connect to your normal internet again.
-  * Wait about one minute, then check that data is appearing in your device page.  If not, go back and troubleshoot again, however nothing should have changed since a previous step.
+   * Connect to your normal internet again.
+   * Wait about one minute, then check that data is appearing in your device page.  If not, go back and troubleshoot again, however nothing should have changed since a previous step.
 
 
 More info: 

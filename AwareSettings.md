@@ -4,6 +4,10 @@
 - List of Aware settings [2, shorter from aware-server](https://github.com/denzilferreira/aware-server/blob/master/aware_dashboard.sql#L297)
 - Aware docs on ESM: http://www.awareframework.com/esm/
 
+## CxAalto-custom settinsg
+* `location_save_all`: if true, save all locations (otherwise, only send data that is different enough).  Note!  You also want `min_location_gps_accuracy=0` and `min_location_network_accuracy=0` or else you will also miss points.  These are not accuracy, but movement threshold!
+
+
 ## Example of different sensors:
 Note: When you add values to the "extra" freeform text box, *everything* must be in an "aware_config" outer key.  This is missing from some of the examples below.
 ```

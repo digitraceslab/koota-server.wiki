@@ -98,7 +98,10 @@ This is an example of how a basic study configuration would look like. Please no
 ```
 
 ## Example of scheduling ESMs:
-ESMs can be scheduled in koota, however they should be in JSON. Please read the aware ESM documentation http://www.awareframework.com/esm/ where you will find the JSON form for each type of question (see ESM in practice section). You can group different questions to be asked in a grouy by adding a comma after each question. Please see the following example: 
+ESMs can be scheduled in koota, however they should be in JSON. Please read the aware ESM documentation http://www.awareframework.com/esm/ where you will find the JSON form for each type of question (see ESM in practice section). 
+You can ask questions individually (like the first example "How many stars do you feel like answering?" or "schedule_id": "ask_stars" group) or in group (like the "How many stars do you want to answer?" and "answer yes or no randomly." or "schedule_id": "ask_random" example). Note that questions before each ```"type": "broadcast"``` will be asked together. 
+
+In order to set up the number of times and schedules when to ask the questions, you need to name the ```"schedule_id": ``` and configure the ```"trigger": {``` either with specific hours (first example), or with a random interval (second example). Note that for the random interval scheduling, you need to set up the number of questions ```N```, the end and start time in hours and minutes ```"end/start": [HH,MM]```, and the minimum time elapsed between each set of questions ```min```.
 
 ```
 {
@@ -148,7 +151,7 @@ ESMs can be scheduled in koota, however they should be in JSON. Please read the 
                         "esm": [
                             {
                                 "esm": {
-                                    "esm_instructions": "How many stars do you feel like answering?",
+                                    "esm_instructions": "How many stars do you want to answer?",
                                     "esm_likert_max": 6,
                                     "esm_replace_queue": true,
                                     "esm_submit": "Submit",
@@ -194,6 +197,7 @@ ESMs can be scheduled in koota, however they should be in JSON. Please read the 
 ```
 
 ## General format for schedules
+Please find the general format for schedules below:
 
 ```
 {

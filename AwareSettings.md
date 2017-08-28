@@ -1,15 +1,23 @@
 # Config examples
+Sensors and ESMs can be set up individually according to the study needs. 
+The list of sensors and their accepted values can be found in the following lists:
 
 - List of Aware settings [1, always up to date from aware-client](https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/Aware_Preferences.java)
 - List of Aware settings [2, shorter from aware-server](https://github.com/denzilferreira/aware-server/blob/master/aware_dashboard.sql#L297)
+
+In addition, documentation and explanation of the different options for ESM questions can be found in the aware framework documentation webpage:
 - Aware docs on ESM: http://www.awareframework.com/esm/
 
-## CxAalto-custom settinsg
+## CxAalto-custom settings
 * `location_save_all`: if true, save all locations (otherwise, only send data that is different enough).  Note!  You also want `min_location_gps_accuracy=0` and `min_location_network_accuracy=0` or else you will also miss points.  These are not accuracy, but movement threshold!
 
 
 ## Example of different sensors:
 Note: When you add values to the "extra" freeform text box, *everything* must be in an "aware_config" outer key.  This is missing from some of the examples below.
+
+The sensors can be configured according to the aforementioned lists. To set up a sensor, use the 
+``` "setting_name": value ``` syntax. You can configure different sensors by adding a comma.  An example is provided:
+
 ```
 {"aware_config":
   {
@@ -40,6 +48,8 @@ location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,2
 ```
 
 ## Basic study config:
+This is an example of how a basic study configuration would look like. Please note the study configurations below ``` "aware_study":``` 
+
 ```
 {
     "aware_config": {
@@ -88,6 +98,8 @@ location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,2
 ```
 
 ## Example of scheduling ESMs:
+ESMs can be scheduled in koota, however they should be in JSON. Please read the aware ESM documentation http://www.awareframework.com/esm/ where you will find the JSON form for each type of question (see ESM in practice section). You can group different questions to be asked in a grouy by adding a comma after each question. Please see the following example: 
+
 ```
 {
     "schedule_NAME": [

@@ -1,26 +1,34 @@
-This page has a basic development guide.
+This page has a basic development and sysadmin/installation guide.  Note that as far as we know, there aren't any other installations, and installation is not very well documented.
 
 koota-server is arranged as a Django project.
 * kdata/ - The django app which currently contains all data
-* koota_prj/ - This is the django "site" config.  It would not normally be included in an upstream project, but currently is because there is only one deployment.  Eventually this should be split into master and local settings.py.
+* koota_prj/ - This is the django "site" config.  It would not normally be included in an upstream project, but currently is because there is only one deployment.  If there is a `settings_local.py` file in this directory, this is imported into the project settings to provide local (non-git) settings.  `settings.py` is also the documentation/list of most of the settings needed to run Koota.
 
 # General data flows.
 Storage pipeline:
-* Data is sent via POST requests to /post/, which is `kdata/views.py:post`.
- * Other data sources can define other ingestion URLs.
+* Data is sent via POST requests to `/post/`, which is `kdata/views.py:post`.
+ * Other data sources can define other ingestion URLs.  Several data sources have custom APIs which are implemented also.
  * These will save the data via the `kdata/views.py:save_data` function.
-* Raw data is stored in the database.  Currently this is postgresql, but this is designed to be interchangable (and does not rely on relational semantics).
+* Raw data is stored in the database.  Currently this is postgresql.  The raw data database is kept separate from the main database (containing user/device/groups etc), so that the data database can be managed separately, hosted separately, or even abstracted out.
+  * There is basic support for an abstraction of data storage locations, but it's not highly developed yet.
 * Data is stored as (timestamp, device_id, remote_ip, data_length, data).
+* In general, any type of storage backend can work (it's not required to be SQL) as long as you can search by (device_id, timestamp) which is a fairly flexible requirement.
 
 Extraction pipeline
 * Data extraction request is made, from `kdata/views_data.py:device_data` or `kdata/group.py:group_data`.
 * A database query is made that serves as an iterator over the data
   * `kdata/util.py:optimized_queryset_iterator` wraps this in order to balance caching with memory usage.
-* The converter classes wrap this iterator
+* The converter classes wrap this iterator.  Most built-in ones can be seen in `kdata/converter.py`.
   * Raw mode: Converter.convert(queryset, time).  `time` is a function which converts a unixtime into a human-readable timestamp or leaves it as unixtime, depending on how the data is being used.
   * Error-handling mode: `x = Converter(queryset, time)`, `iterator = x.run()`.  This captures errors, saves some info, and then continues.  Error information is saved in `x.errors` and `x.errors_dict`.
-* This converted iterator is passed to iterators that make CSV/JSON
-* This is returned via StreamingHttpResponse.
+* The converters apply any type of arbitrary transformation (as long as it operates row-by-row).
+  * One row converted to zero, one, or more rows in output.
+  * The basic use case is to convert raw data into usable data
+  * More advanced use is preserving privacy: hashing, aggregating timestamps, and so on.
+  * Converters can always save history in order to do more clever things (e.g. some converters save history until the next day comes, then perform day aggregation operations). 
+* This converted iterator is passed to iterators that make CSV/JSON.
+* This is returned via a StreamingHttpResponse.
+* Too large of data extraction will surely eventually fail, and in that case paging will need to be added.  However, this is only by timeouts, everything is implemented is streams so memory usage will not grow as more data is extracted.
 
 
 
@@ -51,3 +59,4 @@ Devices and groups can have Python extension classes that define extra propertie
  * settings.py: django settings.  Should be split so that it also imports local settings.
  * urls.py - General URLs.  Currently basic things like login, then includes kdata/urls.py at /.
 
+# Installation and management.

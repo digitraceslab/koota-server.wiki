@@ -11,6 +11,7 @@ Storage pipeline:
  * These will save the data via the `kdata/views.py:save_data` function.
 * Raw data is stored in the database.  Currently this is postgresql.  The raw data database is kept separate from the main database (containing user/device/groups etc), so that the data database can be managed separately, hosted separately, or even abstracted out.
   * There is basic support for an abstraction of data storage locations, but it's not highly developed yet.
+  * In theory everything is designed so that data can be inserted as a write-only operation, but some devices make this difficult.
 * Data is stored as (timestamp, device_id, remote_ip, data_length, data).
 * In general, any type of storage backend can work (it's not required to be SQL) as long as you can search by (device_id, timestamp) which is a fairly flexible requirement.
 
@@ -60,3 +61,8 @@ Devices and groups can have Python extension classes that define extra propertie
  * urls.py - General URLs.  Currently basic things like login, then includes kdata/urls.py at /.
 
 # Installation and management.
+* This is a Django webapp.  It is usually kept up to date with the latest Django.
+* Installation is nothing fancy, follow the normal Django procedures.  We run under uwsgi, but nothing should depend on that.  `koota_prj` has the sample django "site" configuration, including the `settings.py` and `urls.py` templates which you should basically directly use, modifying as needed.  This includes all the necessary API URLs.
+* We use postgres as a database, but there should not be tight binding to this.  Still, postgres has support for big fields, and there may be some unexpected dependencies on postgres.  postgres is safest to use.
+* When we run it, we have tended to use different URLs for the user interface, stable data server, and self-signed certificate server (and optionally dev server and nossl server if you really need it).  In settings, you can turn on and off different components for each instance.
+

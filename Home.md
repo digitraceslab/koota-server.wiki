@@ -20,11 +20,12 @@ Aalto University, Finland.
 # Data sources
 Data can be collected from many different sources
 * Mobile devices via the [Aware Framework](http://www.awareframework.com/), which we are actively contributing to: [Android](https://github.com/denzilferreira/aware-client) and [iOS](https://github.com/tetujin/aware-client-ios)
+  * [[Aware]] - general user instructions, [[AwareDev]] - our Aware work and todo lists, [[AwareSettings]] - customizing studies with Koota.
 * [[PurpleRobot]] (Android)
 * [Murata sleep sensors](MurataBSN)
 * Facebook, Twitter, Instagram via OAuth linking (under development).  More OAuth links will be added eventually.
-* Surveys
-* Funf (Android)
+* Surveys - undocumented
+* [FunfJournal](Funf) (Android)
 
 # Reference
 

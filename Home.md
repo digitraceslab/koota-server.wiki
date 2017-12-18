@@ -5,7 +5,7 @@ Useful pages:
 - [[UserGuide|UserGuide]]
 - [[ResearcherGuide]]
   - [[The group system|Groups]]
-- [[DevGuide]]
+- [[DevGuide]] - high level technical overview, how to work on the code, hints on installation
   - [[ToDo]] (but check the last modified date, short-term issues in issue tracker)
 
 # About

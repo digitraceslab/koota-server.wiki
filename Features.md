@@ -26,21 +26,21 @@ This lists the basic features of the Koota system, both our own software and sof
 
 
 # AWARE (android)
-AWARE is our current Android app.  It is produced by researchers at the University of Oulu, with modifications by us.  Where possible, we send modifications to upstream and keep in sync, however we need to maintain our own branch in order to ensure data security.  Most features are from them.  https://awareframework.com, https://github.com/denzilferreira/aware-client
+AWARE is our current Android app.  It is produced by researchers at the University of Oulu, with modifications by us.  Where possible, we send modifications to upstream and keep in sync, however we need to maintain our own branch in order to ensure data security.  These days, all of our important changes are also upstream, assuming the (live branch is up to date with development).  Most features are from them.  https://awareframework.com, https://github.com/denzilferreira/aware-client
 
 | Feature | status | notes |
 |---|---|---|
-| Available in play store | queued |
+| Available in play store | queued | Most of our changes now available upstream, which is in play store
 | Upstream app compatibility | done | Existing app in play store can also be linked
 | Manual installation | done | can be installed by downloading .apk file
 | Linking to server | done | By QR code or copying URL
 | Server configuration | done | Studies set default sensors on/off and do any other configuration.
 | Independent use | done | User can install and adjust data collected themselves, view on server
 | Study use | done | User can install and link to study, no changes allowed
-| Long-term backgrounding | mostly works | Backgrounding via enabling in Accessibility Services.  This is a bit of a stretch, but also allows observation of running applications (optional).  Like all long-term backgrounding, it is a bit delicate.
-| No third-party analytics | done | Upstream aware sends usage information to original authors; this is removed.
-| Efficient upload API | done | Removing unnecessary (for us) communication server
-| Data removal when app uninstalled | done | When app is uninstalled, all data is removed (our contribution)
+| Long-term backgrounding | mostly works | Latest Aware has improved this
+| No third-party analytics | upstream | Now optional in upstream
+| Efficient upload API | upstream | Removing unnecessary (for us) communication server
+| Data removal when app uninstalled | done | When app is uninstalled, all data can be removed (may need configuration)
 | Periodic configuration updating | upstream | Client periodically updates its own configuration
 | ESMs | upstream | See the ESMs section. |
 
@@ -76,11 +76,11 @@ Wifi | upstream | Nearby wifi access points
 
 
 # AWARE (iOS)
-The iOS version of Aware, but a completely different code (so the app is fundamentally different).  It is written by a researcher at Keio University.  We have worked on various improvements.  https://github.com/tetujin/aware-client-ios
+The iOS version of Aware, but a completely different code (so the app is fundamentally different).  It is written by a researcher at Keio University.  We have worked on various improvements, but in general can't modify the code much at all.  https://github.com/tetujin/aware-client-ios
 
 | Feature | status | notes |
 |---|---|---|
-App store installation - upstream | done | Upstream app can be install and linked, slightly less data security
+App store installation - upstream | done | Upstream app can be install and linked, but SSL certificate isn't pinned.
 Improvements to app | pending | Soon App Store app will be improved with our required changes.
 Manual installation | difficult | Manual installation requires jailbreaking or physical cable connection to developer's computer
 | Long-term backgrounding | roughly works | Works as long as app not removed from background.  Long-term backgrounding is difficult on iOS (and any mobile device).
@@ -124,7 +124,7 @@ Remote calibration | done |  Can poll for new calibration parameters (note: this
 
 
 # Surveys / ESM
-Koota has support for taking surveys and storing
+Koota has support for taking surveys and storing results.
 
 | Feature | status | notes |
 |---|---|---|

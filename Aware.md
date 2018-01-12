@@ -5,12 +5,12 @@ AWARE is an app which collects information form smartphones.  There is both an i
 ## Installation.
 
 There are two options:
-* Install the app "Aware Framework" from the Google Play store.  This is not recommended, since some recent changes have made it insecure.
-* Install our own version: https://koota.cs.aalto.fi/static/niima.apk .  Since this is not in the Google Play store, it is not updated automatically.  However, we can be more sure that it will work for a longer time.
+* ~~Install the app "Aware Framework" from the Google Play store.  However, there may be random upstream changes that we don't want.~~  NOTE: currently not available
+* Install our own version: https://koota.cs.aalto.fi/static/apps/niima.apk .  Since this is not in the Google Play store, it won't be updated on your phone automatically.  However, we know that each version is suitable for us.
 
 ## Linking
 
-1. On Koota, create a new device for "Aware devivce" device.
+1. On Koota, create a new device with type "Aware devivce".
 1. Start the app.
 2. Give it the required permissions.
    * Open the app, and you should see a notification pop up saying "enable AWARE in accessibility settings".  Click on that and enable Aware.  This will be checked each time you open the app.
@@ -19,11 +19,11 @@ There are two options:
    * Click the QR button at the very top menu bar.  Scan the QR code.  You have to tap on the screen to make it register. After the QR scan has been read, a window is prompted about the Study Information, click "Sign up!".
    * Manual configuration: If there are any problems, use these steps instead.
      * Go to the bottom and enter the URL from the config into the device study: `https://aware.koota.zgib.net/index.php/aware/v1/$device_secret_id/`.  Note that it is `.zgib.net`.
-5. Check that you have joined a study from the "AWARE study" settings. It is below the list of sensors.
-6. Enable some sensors.  If you are part of a study, this is done automatically.  If you are part of a study, it may also lock things so that you can't edit the settings.
-7. Click the manual upload button in the app and check that some data is sent to the server. 
+5. Check that you have joined a study from the "AWARE study" settings. It is below the list of sensors.  Note that Aware's concept of studies is completely separate from Koota's concept of studies.  In Aware, "study" just means "sending it to a server"
+6. Enable some sensors.  If you are part of a group on Koota, this *might* be done automatically or you *might* be unable to disable some sensors, depending on what that group has configured.  You are never in any groups by default.
+7. Click the manual upload button in the app and check that some data is sent to the server.
 8. If all of the above works, then great.  It should be configured.
-9. You can now go and adjust the sensors, turning them on and off.
+9. You can now go and adjust the sensors, turning them on and off as you would like
 
 ## Uninstallation
 * You can just uninstall the app, and all data collection will stop.
@@ -31,7 +31,7 @@ There are two options:
 
 # iOS
 
-Note: these instructions may not be correct!
+Note: these instructions may not be correct, because we have not tested iOS very much!
 
 1. Install the AWARE app in the phone. Application name in store: "Aware Client"
 1. On the server, create a device of type "Aware Client (iOS)"
@@ -46,12 +46,20 @@ Note: these instructions may not be correct!
    * Enable some sensors.  If you are part of a study, this is done automatically, and if required it is locked and you can't change it.
 7. Click the manual upload button in the app and check that data is sent to the server.
 
+# Data notes
+
+Android and iOS data may be slightly different in interpretation.
+
+In general, the mobile apps have the most complex converters, since they have the most complex data.  Be very careful with how you interpret the data.
+
+
+
 # Troubleshooting
-In general, for all of these moblie apps, running in the background is a big problem.  Phones are designed to be very conservative in battery consumption, and that includes killing anything that misbehaves.
+In general, for all of these moblie apps, running in the background is a big problem.  Phones are designed to be very conservative in battery consumption, and that includes killing anything that misbehaves.  First, you should be sure that it is successfully running in the background.
 
 ## Android
 * Is it on in accessibility services?  This is the master switch to keep it running, and the way it tricks Android into not killing it.
-* Enable developer mode (Settingss -> About -> Software information -> more - > click build number seven times).  Go back to main settings screen, and now there is a developer options at the bottom.  Go into there.  See "running services".  Is Aware running, and has it been running since the last startup?
+* Enable developer mode (Settings -> About -> Software information -> more - > click build number seven times).  Go back to main settings screen, and now there is a developer options at the bottom.  Go into there.  See "running services".  Is Aware running, and has it been running since the last startup?
 * Get an Android error log.  This is done by turning on USB debugging and using the `adb` tool.  You can find instructions on the internet  Reproduce the problem, and see if the log says anything.
 * The raw databases can be seen by using 
 * The admins can help with all of these steps, they aren't hard but they aren't obvious, and they have a lot of experience debugging the app!

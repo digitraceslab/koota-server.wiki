@@ -1,12 +1,23 @@
 This is the main documentation of the Koota project.  This repository contains the server, but this wiki also coordinates among all related projects.  Everything should be considered currently under development.
 
-Useful pages:
-- [[Features]]
-- [[UserGuide|UserGuide]]
-- [[ResearcherGuide]]
-  - [[The group system|Groups]]
-- [[DevGuide]] - high level technical overview, how to work on the code, hints on installation
-  - [[ToDo]] (but check the last modified date, short-term issues in issue tracker)
+Table of contents:
+* [[Features]]
+* [[UserGuide|UserGuide]] - for people collecting their own data 
+* [[ResearcherGuide]] - for people looking at data, either their own or as part of a study
+* [[The group system|Groups]] - how studies work
+* [[DevGuide]] - high level technical overview, how to work on the code, hints on installation
+  * [[ToDo]] (but check the last modified date, short-term issues in issue tracker)
+* Data sources
+  * [Murata sleep sensors](MurataBSN)
+  * Mobile devices via the [Aware Framework](http://www.awareframework.com/)
+    * [[Aware]] - general user instructions.
+    * [[AwareSettings]] - How to send special settings to the app via Koota.  This is still confusing and you want to ask before doing.
+    * [[AwareDev]] - our Aware development scratch space.  Not useful for users.
+    * Source repos: our forks are in the CxAalto group on github, and upstream [Android](https://github.com/denzilferreira/aware-client) and [iOS](https://github.com/tetujin/aware-client-ios).
+  * [[PurpleRobot]] (Android) - now mostly replaced by Aware, don't use for new projects.
+  * Facebook, Twitter, Instagram via OAuth linking (half-finished.  Could be used more eventually).
+  * Surveys - undocumented.  Web surveys via Koota.
+  * [FunfJournal](Funf) (Android) - obsolete and never really used
 
 # About
 
@@ -17,26 +28,16 @@ This project is under active development, and this repository should be consider
 This project is developed in the Complex Systems Group, CS Department,
 Aalto University, Finland.
 
-# Data sources
-Data can be collected from many different sources
-* Mobile devices via the [Aware Framework](http://www.awareframework.com/), which we are actively contributing to: [Android](https://github.com/denzilferreira/aware-client) and [iOS](https://github.com/tetujin/aware-client-ios)
-  * [[Aware]] - general user instructions, [[AwareDev]] - our Aware work and todo lists, [[AwareSettings]] - customizing studies with Koota.
-* [[PurpleRobot]] (Android)
-* [Murata sleep sensors](MurataBSN)
-* Facebook, Twitter, Instagram via OAuth linking (under development).  More OAuth links will be added eventually.
-* Surveys - undocumented
-* [FunfJournal](Funf) (Android)
-
 # Reference
 
 If you are using Koota, please do not forget to reference it as:
 
-Aledavood T, Triana Hoyos AM, Alakörkkö T, Kaski K, Saramäki J, Isometsä E, Darst RK
-Data Collection for Mental Health Studies Through Digital Platforms: Requirements and Design of a Prototype
-JMIR Res Protoc 2017;6(6):e110
-URL: http://www.researchprotocols.org/2017/6/e110
-DOI: 10.2196/resprot.6919
-PMID: 28600276
-PMCID: 5483244
+    Aledavood T, Triana Hoyos AM, Alakörkkö T, Kaski K, Saramäki J, Isometsä E, Darst RK
+    Data Collection for Mental Health Studies Through Digital Platforms: Requirements and Design of a Prototype
+    JMIR Res Protoc 2017;6(6):e110
+    URL: http://www.researchprotocols.org/2017/6/e110
+    DOI: 10.2196/resprot.6919
+    PMID: 28600276
+    PMCID: 5483244
 
 

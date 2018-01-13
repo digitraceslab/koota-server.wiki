@@ -32,12 +32,12 @@ Aalto University, Finland.
 
 If you are using Koota, please do not forget to reference it as:
 
-    Aledavood T, Triana Hoyos AM, Alakörkkö T, Kaski K, Saramäki J, Isometsä E, Darst RK
-    Data Collection for Mental Health Studies Through Digital Platforms: Requirements and Design of a Prototype
-    JMIR Res Protoc 2017;6(6):e110
-    URL: http://www.researchprotocols.org/2017/6/e110
-    DOI: 10.2196/resprot.6919
-    PMID: 28600276
-    PMCID: 5483244
+> Aledavood T, Triana Hoyos AM, Alakörkkö T, Kaski K, Saramäki J, Isometsä E, Darst RK
+> Data Collection for Mental Health Studies Through Digital Platforms: Requirements and Design of a Prototype
+> JMIR Res Protoc 2017;6(6):e110
+> URL: http://www.researchprotocols.org/2017/6/e110
+> DOI: 10.2196/resprot.6919
+> PMID: 28600276
+> PMCID: 5483244
 
 

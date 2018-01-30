@@ -2,7 +2,7 @@ AWARE is an app which collects information form smartphones.  There is both an i
 
 # Android app instructions
 
-## Installation.
+## Installation
 
 There are two options:
 * ~~Install the app "Aware Framework" from the Google Play store.  However, there may be random upstream changes that we don't want.~~  NOTE: currently not available
@@ -47,6 +47,8 @@ Note: these instructions may not be correct, because we have not tested iOS very
 7. Click the manual upload button in the app and check that data is sent to the server.
 
 # Data notes
+
+Aware sensor information is available from the Aware site: http://www.awareframework.com/sensors/.  Note that those pages have a lot of irrelevant information, and our data is usually processed a bit more than what is seen there.
 
 Android and iOS data may be slightly different in interpretation.
 

@@ -23,11 +23,9 @@ In general,
 * Researchers and the data controllers do *not* have the right to examine raw data, or any data until you have agreed separately.
 
 # Sign up
-To begin, go to [[https://koota.cs.aalto.fi/]] and make two accounts:
-- One anonymous account.  Use a username which means nothing.  The registration page lists a suggestion.  Use a fake email address, such as asdf@example.com.
-- One real account, for researcher data sharing.
+To begin, go to [[https://koota.cs.aalto.fi/]] and register.  It should be anonymous, and that means that there should be no real information given:  Use a username which means nothing (the page lists a suggestion)  Do not enter an email address - it's not used for anything.  The overriding principle is that you should not identify yourself to anyone else.
 
-You should always use the anonymous account for collecting data, and the real account for researcher purposes (getting data from the whole group).
+You should always use the anonymous account for collecting data, and if you take part in studies, use a separate real account.
 
 Once you log in, explore the navigation a little bit.  If you go to your device list, you can add devices and view device info/config instructions.  The device list is the primary place to be.
 

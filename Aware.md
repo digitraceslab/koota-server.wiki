@@ -10,10 +10,10 @@ There are two options:
 
 ## Linking
 
-1. On Koota, create a new device with type "Aware devivce".
+1. On Koota, create a new device with type "Aware device".
 1. Start the app.
 2. Give it the required permissions.
-   * Open the app, and you should see a notification pop up saying "enable AWARE in accessibility settings".  Click on that and enable Aware.  This will be checked each time you open the app.
+   * Open the app, and you should see a notification pop up saying "enable AWARE in accessibility settings".  Click on that and enable Aware.  This will be checked each time you open the app.  Recent versions should also ask you to turn off battery usage optimization.  If it doesn't prompt you for these two things, see the troubleshooting sections at the bottom of this page.
    * *If that doesn't work:* If you need to do this manually: Go to the phone settings and look for the accessibility options. Under the "accessibility" look for "AWARE" and click on this name. Turn on this option and click ok on the window that is prompted. Go back to the AWARE app.
 3. Configure with QR code: The QR scanning does not work all the time, but try it first:
    * Click the QR button at the very top menu bar.  Scan the QR code.  You have to tap on the screen to make it register. After the QR scan has been read, a window is prompted about the Study Information, click "Sign up!".
@@ -34,7 +34,7 @@ There are two options:
 Note: these instructions may not be correct, because we have not tested iOS very much!
 
 1. Install the AWARE app in the phone. Application name in store: "Aware Client"
-1. On the server, create a device of type "Aware Client (iOS)"
+1. On the server, create a device of type "Aware device (iOS)"
 2. Open the AWARE app and click "Allow" on the notifications that are prompted. 
 3. Go to the main settings of the phone and search for "Background App Refresh", then make sure that this option is turned on, and that the Aware App is also turned on. 
 4. Configure with QR code: The QR scanning does not work all the time.  Try it first:
@@ -60,11 +60,12 @@ In general, the mobile apps have the most complex converters, since they have th
 In general, for all of these moblie apps, running in the background is a big problem.  Phones are designed to be very conservative in battery consumption, and that includes killing anything that misbehaves.  First, you should be sure that it is successfully running in the background.
 
 ## Android
-* Is it on in accessibility services?  This is the master switch to keep it running, and the way it tricks Android into not killing it.
-* Enable developer mode (Settings -> About -> Software information -> more - > click build number seven times).  Go back to main settings screen, and now there is a developer options at the bottom.  Go into there.  See "running services".  Is Aware running, and has it been running since the last startup?
-* Get an Android error log.  This is done by turning on USB debugging and using the `adb` tool.  You can find instructions on the internet  Reproduce the problem, and see if the log says anything.
-* The raw databases can be seen by using 
-* The admins can help with all of these steps, they aren't hard but they aren't obvious, and they have a lot of experience debugging the app!
+* Is it on in accessibility services?  This is the master switch to keep it running, and the way it tricks Android into not killing it.  Settings -> Accessibility -> Aware -> On.
+* Is battery optimization for the app off?  Settings -> Battery -> (top menu) Battery Optimization.  Do you see "Aware - not optimized"?  If not, then select "All Apps", find Aware, switch to "Don't optimize".
+* Enable developer mode (Settings -> About -> Software information -> more - > click build number seven times).  Go back to main settings screen, and now there is a developer options at the bottom.  Go into there.  See "running services".  Is Aware running, and has it been running since the last startup?  This lets us know if the Aware process itself was killed, or if it's somehow just not getting data.
+* (advanced) Get an Android error log.  This is done by turning on USB debugging and using the `adb` tool.  You can find instructions on the internet.  Reproduce the problem, and see if the log says anything.
+* The raw databases can be seen by using looking at the AWARE folder on the sdcard.
+* The admins can help with all of these steps, they aren't hard but they aren't obvious, and they have a lot of experience debugging the app!  Also, every device is different 
 
 ## iOS
 * The app needs to stay running in the background, meaning you can't kill it from the recent apps tabs.  This is just the way iOS works - if it is removed from there, app is gone.

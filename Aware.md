@@ -6,7 +6,7 @@ AWARE is an app which collects information form smartphones.  There is both an i
 
 There are two options:
 * ~~Install the app "Aware Framework" from the Google Play store.  However, there may be random upstream changes that we don't want.~~  NOTE: currently not available
-* Install our own version: https://koota.cs.aalto.fi/static/apps/niima.apk .  Since this is not in the Google Play store, it won't be updated on your phone automatically.  However, we know that each version is suitable for us.
+* Install our own version: https://koota.cs.aalto.fi/a/niima.apk .  Since this is not in the Google Play store, it won't be updated on your phone automatically.  However, we know that each version is suitable for us.
 
 ## Linking
 

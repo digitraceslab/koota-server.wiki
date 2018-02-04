@@ -13,8 +13,8 @@ There are two options:
 1. On Koota, create a new device with type "Aware device".
 1. Start the app.
 2. Give it the required permissions.
-   * Open the app, and you should see a notification pop up saying "enable AWARE in accessibility settings".  Click on that and enable Aware.  This will be checked each time you open the app.  Recent versions should also ask you to turn off battery usage optimization.  If it doesn't prompt you for these two things, see the troubleshooting sections at the bottom of this page.
-   * *If that doesn't work:* If you need to do this manually: Go to the phone settings and look for the accessibility options. Under the "accessibility" look for "AWARE" and click on this name. Turn on this option and click ok on the window that is prompted. Go back to the AWARE app.
+   * (a) Open the app, and you should see a notification pop up saying "enable AWARE in accessibility settings".  Click on that and enable Aware.  This will be checked each time you open the app.  (b) Recent versions should also ask you to turn off battery usage optimization.  If it doesn't prompt you for these two things, see the troubleshooting sections at the bottom of this page. (c) It will request other regular Android permissions.
+   * *If that doesn't work:* If you need to do these manually: (a) Go to the phone settings and look for the accessibility options. Under the "accessibility" look for "AWARE" and click on this name. Turn on this option and click ok on the window that is prompted.  (b) Turn off battery usage optimization for Aware: Settings -> Battery -> (top menu) Battery Optimization.  Do you see "Aware - not optimized"?  If not, then select "All Apps", find Aware, switch to "Don't optimize".  (c) shouldn't be necessary manually.
 3. Configure with QR code: The QR scanning does not work all the time, but try it first:
    * Click the QR button at the very top menu bar.  Scan the QR code.  You have to tap on the screen to make it register. After the QR scan has been read, a window is prompted about the Study Information, click "Sign up!".
    * Manual configuration: If there are any problems, use these steps instead.

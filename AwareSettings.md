@@ -23,7 +23,7 @@ The sensors can be configured according to the aforementioned lists. To set up a
   {
     "sensors": {
         "status_battery": true,
-        "status_scree": true,
+        "status_screen": true,
         "status_location_gps": true,
         "status_location_network": true
     }

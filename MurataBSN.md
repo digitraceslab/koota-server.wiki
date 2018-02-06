@@ -5,14 +5,15 @@ Configuration information for the Murata BSN
 # Background
 This node plugs into mains power, connects to your wifi, and uploads data.  It has a magnetic backplate which can be magnetically attached to a metal frame, screwed in, or hold onto a sheet.  If the device starts with the backplate off, it boots into configuration mode, otherwise it starts in operational mode.
 
-# Positioning
+# Positioning of the sensor
 The device has a picture of a person on it.  It should align with the way the person is actually sleeping.  The sensor operates by detecting very small movements of the bed, so this should be considered when placing it.  It could be
 * Attached anywhere to the bed frame, if it is lightweight and not heavily anchored to the ground
 * Attached to the bed frame, close to the person
-* Placed under a mattress, close to the person
+* Placed under a mattress, close to the person (but not directly under them)
 * It is even sensitive enough that it can be placed on top of the bed near the person - however, this is not very practical since it may end up being moved.
-* Magnetically attached to bedsheets on the top or sides.
-* The sensor should not directly touch a person or be under them - the only movement should be along the same axis as the person sleeps.
+* Magnetically attached to bedsheets on the top or sides (but this usually results in not enough rigidity if on the sides)
+* In all cases, we have found that a position vertically in the range between chest and head level is works best.
+* The sensor should not directly touch a person or be directly under them - the only movement should be along the same axis as the person sleeps.  In general, sensor should always be 20cm away from the person (this rule also applies to the other suggestions above).
 
 You should try different things and see what works best.  It is unknown how multiple people in a bed will affect things.  Someone should try different positioning to see what signals it can detect.
 
@@ -47,7 +48,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 6) System info -> Management:
    * WLAN country code: Set it to Europe (or your region).  This is necessary to connect to some wifi networks.
-   * *Optional* (you will receive instructions on if you should do this): Enable Automatic firmware update.  Server: ss1.koota.cs.aalto.fi, username: "x", password: "x".  This will allow the server to change your calibration parameters, but is not quite as secure as the sending of the data.
+   * *Optional* (you will receive instructions on if you should do this): Enable Automatic firmware update.  Server: ss1.koota.cs.aalto.fi, username: "x", password: "x".  This will allow the server to change your calibration parameters, but is not quite as secure as the sending of the data because it does not use SSL.
    * Apply
 
 7) Reboot to finish first phase
@@ -62,6 +63,7 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 
 9) Calibration. ("Bed sensor settings" tab)
+   * The magnetic backplate must be on when you are doing the calibration.
    * Empty bed calibration - click start, wait one minute.
    * Occupied bed calibration - subject enters bed, stays as motionless as possible, click start, wait one minute.  Yes, it is a bit hard to stay motionless while clicking the button.  Do your best.
    * Alternatively: use these manual parameters and don't do calibration.
@@ -88,6 +90,19 @@ More info:
    * Also, it is worth checking the signal strength.  The android app (on the settings page) lists the current signal strength (the amount of movement it is detecting).  If this number is not notably higher when the bed is occupied (compared to when it is not occupied), then the sensor should be repositioned and re-calibrated.
    * It may be worth calibrating every so often anyway...
 
+# Meaning of data
+
+The data columns mean:
+* `time` the time reported by the sensor.  Every six hours it gets the time from the server, and simply ticks seconds from that point.
+* `hr` heart rate (beats/minute)
+* `rr` respiration rate (breaths/minute)
+* `sv` heart stroke volume (dimensionless unit - no absolute scale)
+* `hrv` heart rate variance (ms)
+* `ss` signal strength (this should be generally between the high/low calibration parameters)
+* `status` bed occupancy test.  0=empty, 1=occupied, 2=occupied and awake, 3= sensor overloaded, 4=measured heartrate is close to the maximum heartrate measurable (120 bpm)
+* `bbt0`, `bbt1`, `bbt2` beat to beat time.  This is the time in (unit???) between the previous two beats.  There are three columns, if there are two new beats in one second, two columns have nonzero values, etc.
+
+
 # Local mode and Android app.
 
 If you want, you can communicate with the device with an Android app.  This app is just for demo purposes, and not a finished product, but is still quite useful for testing.  This allows you to see real time data and perform calibrations.  If you don't want to configure your sensor for sending data over the network, you can put it in "local mode" and still use the app.  The android app can be found at the software download link at the top (from the Murata website).  Once you start the app, scan for sensors, and play around with it.
@@ -107,9 +122,20 @@ We haven't tested the Windows application, and we have had mixed results with th
 
 
 # Notes
-Data meanings:  status column: 0=empty, 1=occupied, 2=occupied and awake, 3= sensor overloaded, 4=measured heartrate is close to the maximum heartrate measurable (120 bpm)
 
-Lights: Single flashing green light=config mode
+Sensor lights mean:
+* Attempting to connect to network: flashing green 1/second
+* Connected to network: static green.  (Orange+second green flash)= sending data.
+* In configuration mode: Starts with all 3 lights flashing rapidly, then single green slow flashing 1/(2seconds).
+
+The calibration parameters (on the device config page) mean the following.  In order to do remote calibration, you must have the firmware updates turned on when first configuring the devices (note that this is a bit insecure).  Then, you enter new parameters in the top box, our defaults are: `6000,300,1500,0,4000,7`.  The bottom box should not be edited, but is only for you to see what parameters the sensor sends to you.  TODO: this needs checking.
+* 0=var_level_1 (1000-30000)         [signal high in web UI]
+* 1=var_level_2 ( 100-10000)         [signal low in web UI]
+* 2=stroke_vol (500-20000)           [min amplitude in web UI]
+* 3=tentative_stroke_vol (0-20000)   [not included in web UI]
+* 4=signal_range (100-10000)         [typ amplitude in web UI]
+* 5=to_micro_g  (2-15)               [scale in web UI]
+
 
 Firmware upgrades: Second round upgrade: xxx_All_FW.bin (BSN), then Aalto custom DCT firmware (BSN), then turn on OTA mode.  New firmware is version 2.4.15.0
 

@@ -21,13 +21,14 @@ There are two options:
      * Go to the bottom and enter the URL from the config into the device study: `https://aware.koota.zgib.net/index.php/aware/v1/$device_secret_id/`.  Note that it is `.zgib.net`.
 5. Check that you have joined a study from the "AWARE study" settings. It is below the list of sensors.  Note that Aware's concept of studies is completely separate from Koota's concept of studies.  In Aware, "study" just means "sending it to a server"
 6. Enable some sensors.  If you are part of a group on Koota, this *might* be done automatically or you *might* be unable to disable some sensors, depending on what that group has configured.  You are never in any groups by default.
+  * Recommendations: always "enforce the frequency" of any sensor where that is an option.  Also turn the sampling frequency down to 1s wherever you feel it is appropriate.  Too much data is bad for battery life, which is bad for keeping things running!
 7. Click the manual upload button in the app and check that some data is sent to the server.
 8. If all of the above works, then great.  It should be configured.
 9. You can now go and adjust the sensors, turning them on and off as you would like
 
 ## Uninstallation
 * You can just uninstall the app, and all data collection will stop.
-* Some data wil remain on the phone storage.  You can remove it this way: Settings -> Storage&USB -> Other -> Explore.  Click-and-hold on the AWARE folder, and delete it.
+* Some data will remain on the phone storage.  You can remove it this way: Settings -> Storage&USB -> Other -> Explore.  Click-and-hold on the AWARE folder, and delete it.
 
 # iOS
 
@@ -44,6 +45,7 @@ Note: these instructions may not be correct, because we have not tested iOS very
 5. Check that you have joined a study from "AWARE study". It is below the list of sensors.
 6. If you are part of a study, everything is set automatically.
    * Enable some sensors.  If you are part of a study, this is done automatically, and if required it is locked and you can't change it.
+6. See "troubleshooting" below for note about uploading while charging/uploading over wifi.
 7. Click the manual upload button in the app and check that data is sent to the server.
 
 # Data notes
@@ -65,10 +67,13 @@ In general, for all of these moblie apps, running in the background is a big pro
 * Enable developer mode (Settings -> About -> Software information -> more - > click build number seven times).  Go back to main settings screen, and now there is a developer options at the bottom.  Go into there.  See "running services".  Is Aware running, and has it been running since the last startup?  This lets us know if the Aware process itself was killed, or if it's somehow just not getting data.
 * (advanced) Get an Android error log.  This is done by turning on USB debugging and using the `adb` tool.  You can find instructions on the internet.  Reproduce the problem, and see if the log says anything.
 * The raw databases can be seen by using looking at the AWARE folder on the sdcard.
-* The admins can help with all of these steps, they aren't hard but they aren't obvious, and they have a lot of experience debugging the app!  Also, every device is different 
+* The admins can help with all of these steps, they aren't hard but they aren't obvious, and they have a lot of experience debugging the app!  Also, every device is different.
+* With our server, "Wipe data on upload" must *always* be on.
+* It is recommended to "enforce the frequency" on all sensors where it is an option.  Otherwise, there can be so much data from these sensors that it overloads the app, and the OS decides it's had too much time and kills it.
 
 ## iOS
 * The app needs to stay running in the background, meaning you can't kill it from the recent apps tabs.  This is just the way iOS works - if it is removed from there, app is gone.
+* (as of 2018-2-6) If you have "only upload while charging" or "only upload on wifi" ON in advanced settings, and the condition is not fulfilled when you are doing a manual upload, it will say it failed.  If you change these options, you must fully exit the app and remove it from the background apps and restart.
 
 # References
 * Aware project: http://www.awareframework.com/

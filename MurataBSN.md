@@ -97,13 +97,13 @@ The data columns mean:
 * `hr` heart rate (beats/minute)
 * `rr` respiration rate (breaths/minute)
 * `sv` heart stroke volume (dimensionless unit - no absolute scale)
-* `hrv` heart rate variance (ms)
+* `hrv` heart rate variance (ms) ("Simplified heart rate variability")
 * `ss` signal strength (this should be generally between the high/low calibration parameters)
-* `status` bed occupancy test.  0=empty, 1=occupied, 2=occupied and awake, 3= sensor overloaded, 4=measured heartrate is close to the maximum heartrate measurable (120 bpm)
-* `bbt0`, `bbt1`, `bbt2` beat to beat time.  This is the time in (unit???) between the previous two beats.  There are three columns, if there are two new beats in one second, two columns have nonzero values, etc.
+* `status` bed occupancy test.  0=empty (low signal), 1=occupied (ok signal), 2=occupied and awake (high signal), 3= sensor overloaded, 4=measured heartrate is close to the maximum heartrate measurable (120 bpm)
+* `bbt0`, `bbt1`, `bbt2` beat to beat time.  This is the time in ms between the previous two beats.  There are three columns, if there are two new beats in one second, two columns have nonzero values, etc.
+* `time2` This is an alternative calculation of the time, based on when the data was uploaded.  It should be functionally equivalent to `time`, and I'd recommend you just use the `time` column.  If you notice a large variance between these two, let us know.
 
-
-# Local mode and Android app.
+# Local mode and Android app
 
 If you want, you can communicate with the device with an Android app.  This app is just for demo purposes, and not a finished product, but is still quite useful for testing.  This allows you to see real time data and perform calibrations.  If you don't want to configure your sensor for sending data over the network, you can put it in "local mode" and still use the app.  The android app can be found at the software download link at the top (from the Murata website).  Once you start the app, scan for sensors, and play around with it.
 
@@ -116,6 +116,7 @@ We haven't tested the Windows application, and we have had mixed results with th
 
 # Troubleshooting
 * After turning on, does one green light flash slowly, or does the yellow light NOT flash sometimes (once per minute or as often as data is set to upload?), or does it go to the config mode even when the magnetic back is on?  If these are true, then it can't connect to your wifi network.  Check those settings.
+* Can't calibrate?  Make sure that the magnetic backplate is attached.
 * Is data not arriving on the server?  Is the node ID set properly?
 * Is remote calibration not working?  Is the node name set properly?  Is firmware upgrade turned on?
 * If you can't otherwise see data, contact the admins, they may be able to check if server has a problem.
@@ -135,7 +136,6 @@ The calibration parameters (on the device config page) mean the following.  In o
 * 3=tentative_stroke_vol (0-20000)   [not included in web UI]
 * 4=signal_range (100-10000)         [typ amplitude in web UI]
 * 5=to_micro_g  (2-15)               [scale in web UI]
-
 
 Firmware upgrades: Second round upgrade: xxx_All_FW.bin (BSN), then Aalto custom DCT firmware (BSN), then turn on OTA mode.  New firmware is version 2.4.15.0
 

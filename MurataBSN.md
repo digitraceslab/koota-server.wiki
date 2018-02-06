@@ -64,8 +64,9 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 9) Calibration. ("Bed sensor settings" tab)
    * The magnetic backplate must be on when you are doing the calibration.
+   * Our green labels are backwards, thus the bed sensor must be in "Inverted" mode.  (The wire comes out pointing to the head of the bed).
    * Empty bed calibration - click start, wait one minute.
-   * Occupied bed calibration - subject enters bed, stays as motionless as possible, click start, wait one minute.  Yes, it is a bit hard to stay motionless while clicking the button.  Do your best.
+   * Occupied bed calibration - subject enters bed, stays as motionless as possible, click start, wait one minute.  Yes, it is a bit hard to stay motionless while clicking the button.  Do your best or ask someone else to do it.
    * Alternatively: use these manual parameters and don't do calibration.
      * signal high: 6000
      * signal low: 300
@@ -76,7 +77,8 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 
 10) Check again
-   * Connect to your normal internet again.
+   * Connect to your normal Internet again.
+   * Make sure the magnetic backplate is attached.  Save settings and power off.  Sensor should connect to your network (see description of the lights below)
    * Wait about one minute, then check that data is appearing in your device page.  If not, go back and troubleshoot again, however nothing should have changed since a previous step.
 
 
@@ -125,9 +127,9 @@ We haven't tested the Windows application, and we have had mixed results with th
 # Notes
 
 Sensor lights mean:
-* Attempting to connect to network: flashing green 1/second
-* Connected to network: static green.  (Orange+second green flash)= sending data.
-* In configuration mode: Starts with all 3 lights flashing rapidly, then single green slow flashing 1/(2seconds).
+* Attempting to connect to network: Green flashing 1/second
+* Connected to network: Static green.  Green flash 1/second=collecting data. Orange flash=sending data (1/60 seconds or whatever you configured).
+* In configuration mode: Starts with all 3 lights flashing rapidly, then single green slow flashing 1/(2 seconds).
 
 The calibration parameters (on the device config page) mean the following.  In order to do remote calibration, you must have the firmware updates turned on when first configuring the devices (note that this is a bit insecure).  Then, you enter new parameters in the top box, our defaults are: `6000,300,1500,0,4000,7`.  The bottom box should not be edited, but is only for you to see what parameters the sensor sends to you.  TODO: this needs checking.
 * 0=var_level_1 (1000-30000)         [signal high in web UI]

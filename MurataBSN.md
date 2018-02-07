@@ -12,7 +12,7 @@ The device has a picture of a person on it.  It should align with the way the pe
 * Placed under a mattress, close to the person (but not directly under them)
 * It is even sensitive enough that it can be placed on top of the bed near the person - however, this is not very practical since it may end up being moved.
 * Magnetically attached to bedsheets on the top or sides (but this usually results in not enough rigidity if on the sides)
-* In all cases, we have found that a position vertically in the range between chest and head level is works best.
+* In all cases, we have found that a position vertically in the range between chest and head level works best.
 * The sensor should not directly touch a person or be directly under them - the only movement should be along the same axis as the person sleeps.  In general, sensor should always be 20cm away from the person (this rule also applies to the other suggestions above).
 
 You should try different things and see what works best.  It is unknown how multiple people in a bed will affect things.  Someone should try different positioning to see what signals it can detect.

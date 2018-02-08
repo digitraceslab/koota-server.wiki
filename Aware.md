@@ -70,6 +70,8 @@ In general, for all of these moblie apps, running in the background is a big pro
 * The admins can help with all of these steps, they aren't hard but they aren't obvious, and they have a lot of experience debugging the app!  Also, every device is different.
 * With our server, "Wipe data on upload" must *always* be on.
 * It is recommended to "enforce the frequency" on all sensors where it is an option.  Otherwise, there can be so much data from these sensors that it overloads the app, and the OS decides it's had too much time and kills it.
+* It is also recommended to not collect more data than you need (mainly, for the sensors that have millisecond options, don't select that unless you need it - try to go to 1s or slower if possible).  Quite basically, the more data you collect, the more processor and battery you need, and the more likely your app is to be killed.  So, carefully consider what you collect.  Things like "screen" use very little processor, but anything that has a continuous signal (physical sensors) is generally much more.  Things like GPS, wifi, bluetooth are a middle ground.
+* If your phone is heavily overloaded compared to what its capabilities are, with lots of apps running in the background all the time, it will likely be hard for Aware to keep running in general.  The OS will always be looking for something to stop, and Aware is a good option.  Having fewer things installed and running overall will most likely increase your data quality.
 
 ## iOS
 * The app needs to stay running in the background, meaning you can't kill it from the recent apps tabs.  This is just the way iOS works - if it is removed from there, app is gone.

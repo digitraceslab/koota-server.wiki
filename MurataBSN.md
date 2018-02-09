@@ -17,7 +17,9 @@ The device has a picture of a person on it.  It should align with the way the pe
 
 You should try different things and see what works best.  It is unknown how multiple people in a bed will affect things.  Someone should try different positioning to see what signals it can detect.
 
-The best way to test this is with the Android app.  You can use it it to check the signal strength - basically the magnitude of movements.  It will be non-zero even when the bed is empty.  You want it noticeably higher when there is someone in bed and not moving than when the bed is empty.  When you calibrate the sensor, you want to be as motionless as possible, so that the "occupied" signal strength is the minimum value possible (so that you are sure to be above this when sleeping)
+One way of testing is with the Android app - see below (if it works it can be nice, but sometimes hasn't worked well).  You can use the app to check the signal strength - basically the magnitude of movements.  It will be non-zero even when the bed is empty.  You want it noticeably higher when there is someone in bed and not moving than when the bed is empty.
+
+When you calibrate the sensor, you want to be as motionless as possible, so that the "occupied" signal strength is the minimum value possible (so that you are sure to be above this when sleeping)
 
 
 
@@ -31,9 +33,9 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 4) Network settings
    * **Node name**: The `device_secret_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more hex characters long
-   * Find your wifi network in the list of networks.  Click and enter your password to connect (Note that it doesn't check that the password was correct, so double check).
+   * You need to connect the sensor to your home wifi network.  Find your home wifi network in the list of networks.  Click and enter your password to connect (Note that it doesn't check that the password was correct at this point, so make sure you enter it correctly).
    * You won't know if the connection was successful until after you reboot.  So, if you don't see data appearing, come back here and check again.
-   * You know you got it wrong if a single green light is flashing (this means config mode) and the built-in wifi hotspot starts again.  (In summary: it defaults to config mode if it can't connect to a wifi network)
+   * You know you got it wrong if, after you reboot, a single green light is flashing.
    * Apply
 
 5) Communication settings
@@ -42,7 +44,7 @@ The best way to test this is with the Android app.  You can use it it to check t
    * All of these fields don't matter and can be anything (such as "x"), except
    * Network id: "x" (this is not used but must be entered)
    * **Node ID**: The `device_secret_id` from the koota server - you left the tab open to copy and paste, right?  This ID should be 16 or more hex characters long
-  * User/password: "x" and "x".  Do not use anything real, since it is stored elsewhere.  For that matter, all fields (except Node ID) should be something anonymous.
+  * User/password: "x" and "x".  Do not use anything real.
   * Report/Timestamp reset multiplier: It doesn't matter too much, I leave it at 60/360, which sends data every 60 seconds and fetches the time every 60*360s=6h.
   * Apply
 
@@ -53,13 +55,13 @@ The best way to test this is with the Android app.  You can use it it to check t
 
 7) Reboot to finish first phase
    * Make sure that the magnetic plate is attached, then click "System Info -> reboot to complete configuration" 
-   * Look at the server to see if any data comes in.  Data should come in every 60 seconds.  If it doesn't, do troubleshooting (see below).  You can check the things above, mainly checking on wifi configuration, node name, node ID, WLAN country code.
-   * (Summary: check if if sends data)
+   * See if the sensor can connect to the wifi network - there should be one constant green light and other flashing lights.
+   * Look at the server to see if any data comes in.  Data should come in every 60 seconds.  You will have to check the settings above, mainly checking on wifi configuration, node name, node ID, WLAN country code.  If it doesn't, do troubleshooting (see below).
 
 8) End of first phase
    * You are now done with most of the setup.
    * Begin placing the sensor into its final place.  You want to get it placed properly for the calibration.
-   * Power off the sensor.  Take off the magnetic backplate, plug in the sensor, then put the backplate on again and place the sensor into the final position.  You want it in its final position with backplate on, but you want to start it without the backplate so that it goes into config mode.  (Summary: go back into config mode)
+   * Power off the sensor.  Take off the magnetic backplate, plug in the sensor, let it go into config mode, then put the backplate on again and place the sensor into the final position.  You want it in its final position with backplate on, but you want to start it without the backplate so that it goes into config mode.  (Summary: go back into config mode)
 
 
 9) Calibration. ("Bed sensor settings" tab)

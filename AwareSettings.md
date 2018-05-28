@@ -272,3 +272,69 @@ Format for trigger:
                     }
                 }
 ```
+## ESM types
+### Free text (1)
+```
+{"esm":
+{"esm_type":1,
+"esm_title":"Freetext",
+"esm_trigger":"an esm queue from AWARE",
+"esm_submit":"OK",
+"esm_instructions":"Open-ended text input"}}
+```
+### Radio buttons (2)
+"Other" is a special value which gives an extra text field.  The text "Other" can be redefined in strings.xml.
+```
+{"esm":{"esm_type":2,"esm_radios":["Radio 1","Radio 2"],"esm_title":"Radios",
+"esm_instructions":"Radios ESM","esm_submit":"OK"}}
+```
+### Checkbox (3)
+The special text "Other" is handled as above.
+```
+{"esm":{"esm_type":3,"esm_checkboxes":["Option 1","Option 2","Other"],
+"esm_title":"Checkbox","esm_submit":"OK",
+"esm_instructions":"Multiple choice is allowed"}}
+```
+### Lickert (4)
+```
+{"esm":{"esm_type":4,"esm_likert_max":5,"esm_likert_max_label":"Great",
+"esm_likert_min_label":"Poor","esm_likert_step":1,"esm_title":"Likert",
+"esm_instructions":"Likert ESM","esm_submit":"OK"}}
+```
+### Quick answer (5)
+There are buttons and you just click one of them - sort of like radio buttons but with less clicks
+```
+{"esm":{"esm_type":5,"esm_quick_answers":["Yes","No"],
+"esm_instructions":"Quick Answers ESM"}}
+```
+### Sliding scale (6)
+```
+{"esm":{"esm_type":6,"esm_scale_max":100,"esm_scale_min":0,"esm_scale_start":50,
+"esm_scale_max_label":"Perfect","esm_scale_min_label":"Poor",
+"esm_scale_step":10,"esm_title":"Scale","esm_instructions":"Scale ESM",
+"esm_submit":"OK"}}
+```
+### Free text, numeric (9)
+```
+{"esm":{"esm_type":9,"esm_title":"Numeric",
+"esm_instructions":"The user can enter a number","esm_submit":"OK"}}
+```
+### Web (10)
+```
+{"esm":{"esm_type":10,"esm_title":"ESM Web",
+"esm_instructions":"Please fill out this online survey. Press OK when done.",
+"esm_submit":"OK","esm_url":"https://www.google.com"}}
+```
+### Sequential questions
+```json
+{"esm":{"esm_type":5,"esm_quick_answers":["Yes","No"],
+        "esm_title":"Is this a good time to answer?",
+        "esm_flows":[
+            {"user_answer":"Yes","next_esm":{"esm":{"esm_type":8,"esm_title":"Your mood",
+                                                    "esm_instructions":"Choose the closest to how you feel right now.",
+                                                    "esm_submit":"Thanks!"}}},
+            {"user_answer":"No","next_esm":{"esm":{"esm_type":2,"esm_radios":["Eating","Working","Not alone"],
+                                                   "esm_title":"Why is that?","esm_submit":"Thanks!"}}}]}}
+```
+
+

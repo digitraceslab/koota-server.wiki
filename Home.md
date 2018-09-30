@@ -2,14 +2,11 @@ This is the main documentation of the Koota project.  This repository contains t
 
 Table of contents:
 * [[Features]]
-* [[UserGuide|UserGuide]] - for people collecting their own data 
-* [[ResearcherGuide]] - for people looking at data, either their own or as part of a study
-* [[The group system|Groups]] - how studies work
-* [[DevGuide]] - high level technical overview, how to work on the code, hints on installation
-  * [[ToDo]] (but check the last modified date, short-term issues in issue tracker)
-* Data sources
+* User guide - if you are collecting data
+  * [[UserGuide|UserGuide]] - for people collecting their own data.
   * [Murata sleep sensors](MurataBSN)
   * Mobile devices via the [Aware Framework](http://www.awareframework.com/)
+    * Data sources can be found on the [Aware sensors page](http://www.awareframework.com/sensors/).
     * [[Aware]] - general user instructions.
     * [[AwareSettings]] - How to send special settings to the app via Koota.  This is still confusing and you want to ask before doing.
     * [[AwareDev]] - our Aware development scratch space.  Not useful for users.
@@ -17,7 +14,14 @@ Table of contents:
   * [[PurpleRobot]] (Android) - now mostly replaced by Aware, don't use for new projects.
   * Facebook, Twitter, Instagram via OAuth linking (half-finished.  Could be used more eventually).
   * Surveys - undocumented.  Web surveys via Koota.
-  * [FunfJournal](Funf) (Android) - obsolete and never really used
+  * [FunfJournal](Funf) (Android) - obsolete and never really used* Researcher guide - if you are making sense of data
+  * [[ResearcherGuide]] - for people looking at data, either their own or as part of a study
+
+* [[The group system|Groups]] - how studies work
+* [[DevGuide]] - high level technical overview, how to work on the code, hints on installation
+  * [[ToDo]] (but check the last modified date, short-term issues in issue tracker)
+* Data sources
+
 
 # About
 

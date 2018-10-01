@@ -8,10 +8,10 @@ Table of contents:
 * Data sources
   * [Murata sleep sensors](MurataBSN)
   * Mobile devices via the [Aware Framework](http://www.awareframework.com/)
-    * Data sources can be found on the [Aware sensors page](http://www.awareframework.com/sensors/).
     * [[Aware]] - general user instructions.
-    * [[AwareSettings]] - How to send special settings to the app via Koota.  This is still confusing and you want to ask before doing.
-    * [[AwareDev]] - our Aware development scratch space.  Not useful for users.
+    * Data sources can be found on the [Aware sensors page](http://www.awareframework.com/sensors/).  Our converters are generally a thin wrapper over these raw columns.
+    * (developer focused) [[AwareSettings]] - How to send special settings to the app via Koota.  This is still confusing and you want to ask before doing.
+    * (developer focused) [[AwareDev]] - our Aware development scratch space.  Not useful for users.
     * Source repos: our forks are in the CxAalto group on github, and upstream [Android](https://github.com/denzilferreira/aware-client) and [iOS](https://github.com/tetujin/aware-client-ios).
   * [[Actiwatch]]
   * Surveys - undocumented.  Web surveys via Koota.

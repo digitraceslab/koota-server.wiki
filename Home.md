@@ -4,6 +4,8 @@ Table of contents:
 * [[Features]]
 * User guide - if you are collecting data
   * [[UserGuide|UserGuide]] - for people collecting their own data.
+  * For information on specific devices, see the DataSources part below.
+* Data sources
   * [Murata sleep sensors](MurataBSN)
   * Mobile devices via the [Aware Framework](http://www.awareframework.com/)
     * Data sources can be found on the [Aware sensors page](http://www.awareframework.com/sensors/).
@@ -11,16 +13,18 @@ Table of contents:
     * [[AwareSettings]] - How to send special settings to the app via Koota.  This is still confusing and you want to ask before doing.
     * [[AwareDev]] - our Aware development scratch space.  Not useful for users.
     * Source repos: our forks are in the CxAalto group on github, and upstream [Android](https://github.com/denzilferreira/aware-client) and [iOS](https://github.com/tetujin/aware-client-ios).
-  * [[PurpleRobot]] (Android) - now mostly replaced by Aware, don't use for new projects.
-  * Facebook, Twitter, Instagram via OAuth linking (half-finished.  Could be used more eventually).
+  * [[Actiwatch]]
   * Surveys - undocumented.  Web surveys via Koota.
-  * [FunfJournal](Funf) (Android) - obsolete and never really used* Researcher guide - if you are making sense of data
+  * (obsolete) [[PurpleRobot]] (Android) - now mostly replaced by Aware, don't use for new projects.
+  * (unused) Facebook, Twitter, Instagram via OAuth linking (half-finished.  Could be used more eventually).
+  * (obsolete) [FunfJournal](Funf) (Android) - obsolete and never really used* Researcher guide - if you are making sense of data
+* Researchers and those analyzing data
   * [[ResearcherGuide]] - for people looking at data, either their own or as part of a study
-
+  * For information on understanding data from specific devices, see the relevant section on each data sources's page.
 * [[The group system|Groups]] - how studies work
 * [[DevGuide]] - high level technical overview, how to work on the code, hints on installation
   * [[ToDo]] (but check the last modified date, short-term issues in issue tracker)
-* Data sources
+
 
 
 # About

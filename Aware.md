@@ -52,9 +52,20 @@ Note: these instructions may not be correct, because we have not tested iOS very
 
 Aware sensor information is available from the Aware site: http://www.awareframework.com/sensors/.  Note that those pages have a lot of irrelevant information, and our data is usually processed a bit more than what is seen there.
 
-Android and iOS data may be slightly different in interpretation.
+Aware uploads data in packets.  Each packet may contain many observations, and our converters split packets into one row per observation.  The way Aware is designed, one upload (packet) is only for one sensor
 
-In general, the mobile apps have the most complex converters, since they have the most complex data.  Be very careful with how you interpret the data.
+Special notes:
+* `AwareUploads`: This is a simple meta converter that outputs (time, table='sensor name', len_data='bytes of JSON data')
+* `AwareTimestamps`: A simple meta converter that lets you identify times of *all* packets.  Outputs (time, packet_time="when it was uploaded", table="sensor name")
+* `AwareTableData`: A meta converter that outputs raw packet data, but adds a column that identifies the sensor.  Outputs (time, table="sensor name", data="raw string of JSON data upload")
+* `AwarePacketTimeRange`: A meta converter that gives a packet-centric view.  Outputs (packet_time="time of upload", table="sensor name", start_time="time of first observation in the packet", end_time="time of last observation in the packet", n_rows="number of observations in the packet", packet_size="number of bytes in the raw data", rows_per_s="number of observations per second").
+* `AwareDataSize`: A meta converter that shows total bytes of each sensor over the last time period.
+* `AwareESM`: Converts ESMs (instant app surveys).  Outputs (time="when the question was answered", time_asked="when the question was asked", user_answer="the answer the user gave", type="integer type, from AwareESM list", title="Title of ESM", instructions="instructions of ESM", submit="submit button text", notification_timeout)
+* All other converters are simple maps to the values which you find in the Aware Framework sensors list (see the link above).
+
+You can find source code of all converters [here](https://github.com/CxAalto/koota-server/blob/master/kdata/converter.py).
+
+In general, the mobile apps seem simple, but have very complex interactions with the phone operating system.  The data is not just what it says, but can be affected by phone battery, usage, charging, etc.  Be very careful with how you interpret the data.  Also, Android and iOS data may be slightly different in what they mean.
 
 
 

@@ -96,6 +96,8 @@ More info:
 
 # Meaning of data
 
+The relevant converter is `MutaraBSN`.  `MurataBSNDebug` contains some extra debugging information, and `MutataBSNSafe` is the data with all values replaced by zeros (if you want to send to someone else for debugging purposes).
+
 The data columns mean:
 * `time` the time reported by the sensor.  Every six hours it gets the time from the server, and simply ticks seconds from that point.
 * `hr` heart rate (beats/minute)

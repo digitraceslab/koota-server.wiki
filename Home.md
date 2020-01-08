@@ -20,6 +20,7 @@ Table of contents:
   * (obsolete) [FunfJournal](Funf) (Android) - obsolete and never really used* Researcher guide - if you are making sense of data
 * Researchers and those analyzing data
   * [[ResearcherGuide]] - for people looking at data, either their own or as part of a study
+  * [niimpy](https://github.com/CxAalto/niimpy) is a Pytho nlibarry for analyzing data.
   * For information on understanding data from specific devices, see the relevant section on each data sources's page.
 * [[The group system|Groups]] - how studies work
 * [[DevGuide]] - high level technical overview, how to work on the code, hints on installation

@@ -6,6 +6,8 @@ These days, surveys can be configured with a [yaml](https://en.wikipedia.org/wik
 
 ## Syntax example
 
+You can download another example from [tho git repo](https://github.com/CxAalto/koota-server/blob/master/kdata/examples/survey_questions.yaml)
+
 ```yaml
 title: Title of Survey
 #require_all: True    # if true, require all questions to be answered
@@ -87,3 +89,5 @@ Most question types depend on using a browser that supports certain widgets.
 For question IDs, prefix them all with the same thing, as in `test_` in the example above.  Make sure they will sort to a useful order.  These are used as permanent IDs in case you change the question text or reorder them - think carefully here!
 
 When answers are downloaded through koota, they are in "long" format, not "wide" format.  It'll be obvious when you see it.
+
+This format is designed to be roughly compatible with our custom Aware ESM yaml format (that isn't documented yet).  But, this isn't well tested and there are probably incompatibilities still (because it's not fully developed yet).

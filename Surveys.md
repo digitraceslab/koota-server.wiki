@@ -6,7 +6,7 @@ These days, surveys can be configured with a [yaml](https://en.wikipedia.org/wik
 
 ## Syntax example
 
-You can download another example from [tho git repo](https://github.com/CxAalto/koota-server/blob/master/kdata/examples/survey_questions.yaml)
+You can download another example from [the koota-server git repo](https://github.com/CxAalto/koota-server/blob/master/kdata/examples/survey_questions.yaml).
 
 ```yaml
 title: Title of Survey

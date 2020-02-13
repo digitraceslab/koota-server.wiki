@@ -78,10 +78,10 @@ When you calibrate the sensor, you want to be as motionless as possible, so that
   * You can recalibrate at any time.
 
 
-10) Check again
+10) Reboot to complete
    * Connect to your normal Internet again.
-   * Make sure the magnetic backplate is attached.  Save settings and power off.  Sensor should connect to your network (see description of the lights below)
-   * Wait about one minute, then check that data is appearing in your device page.  If not, go back and troubleshoot again, however nothing should have changed since a previous step.
+   * Make sure the magnetic backplate is attached.  Save settings and reboot.  Sensor should connect to your network (see description of the lights below, just like before).
+   * Wait a bit more than one minute, then check that data is appearing in your device page.  If not, go back and troubleshoot again, however nothing should have changed since a previous step.
 
 
 More info: 

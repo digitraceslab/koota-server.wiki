@@ -1,6 +1,9 @@
-# Config examples
-Sensors and ESMs can be set up individually according to the study needs. 
-The list of sensors and their accepted values can be found in the following lists:
+Aware can be configured on the server-side, so that settings are sent to the app during a study.  These are set in the "Device Configuge" page on Koota (accessible from the device list, the same place where you link the device).  At the bottom of this page, you see an `AwareConfigForm` with an `Extra` box.  These settings are entered into that box.  When you save, make sure that you click the "Save" button on *that box*, not one of the other ones!
+
+Settings are entered in JSON or YAML format.  But, the box presents things back as YAML format, which is slightly easier to edit by hand.
+
+## List of settings
+The list of sensors and their accepted values can be found in the following lists (you have to do a bit of work to extract useful info from these):
 
 - List of Aware settings [1, always up to date from aware-client](https://github.com/denzilferreira/aware-client/blob/master/aware-core/src/main/java/com/aware/Aware_Preferences.java)
 - List of Aware settings [2, shorter from aware-server](https://github.com/denzilferreira/aware-server/blob/master/aware_dashboard.sql#L297)
@@ -13,8 +16,6 @@ In addition, documentation and explanation of the different options for ESM ques
 
 
 ## Example of different sensors:
-Note: When you add values to the "extra" freeform text box, *everything* must be in an "aware_config" outer key.  This is missing from some of the examples below.
-
 The sensors can be configured according to the aforementioned lists. To set up a sensor, use the 
 ``` "setting_name": value ``` syntax. You can configure different sensors by adding a comma.  An example is provided:
 
@@ -30,6 +31,10 @@ The sensors can be configured according to the aforementioned lists. To set up a
   }
 }
 ```
+
+Once you place something in the field, you can a) verify that it stayed there after you saved (otherwise you clicked the wrong button) and b) that you see the settings reflected in the config at the top of the page ("Your raw config is:"), otherwise you mis-typed something.
+
+Note: When you add values to the "Extra" freeform field, *everything* must be in an `aware_config` outer key just like you see above.  This is missing from some of the examples below.
 
 
 ## Geofence example

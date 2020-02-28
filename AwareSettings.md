@@ -77,6 +77,66 @@ sensors:
     webservice_wifi_only: true
 ```
 
+## Example of scheduling ESMs
+
+ESM (experience sampling method) is the concept of presenting questions to subjects throughout the day (though "an ESM" is also used to refer to the qusetions themselves).  For Android, they can be programmed in the Koota server, and then they are sent to the device and asked on a schedule.  Theoretically they work on iPhone, but I am unsure just how to make it work.
+
+The syntax is basically the same as [[Surveys]] - you should read that first, then this.
+
+## Minimal working ESM config
+
+(You can also download a sample from the [koota-server git repository](https://github.com/CxAalto/koota-server/blob/master/kdata/examples/aware_questions.yaml).)
+
+Below is a sample.  This is added directly in the "AwareConfigForm -> Extra" config box, in addition to (parallel to) the `sensors` config you see above.  You can add these one after another.  This asks one question (a "quickanswer", which basically means you click a button with the type of question), and triggers every 600 seconds.  The internal name of the schedule is `test2`.:
+
+```yaml
+schedule_test2:
+  questions:
+  - answers:
+    - [a1, Some answer]
+    - [a2, Other answer]
+    title: This is the title of question 1.
+    type: quickanswer
+  trigger: {interval: 600}
+```
+
+You *must* start the schedule with `schedule_`, and then whatever identifier after it.
+
+You can verify that the schedule appears in the "raw config" above after you run it.  You probably want to write the schedule in a text file, and then transfer it (so that you don't lose it if something goes wrong).
+
+You can use various [online YAML validators](https://codebeautify.org/yaml-validator/) to check your syntax.
+
+## Triggers
+Some example triggers:
+```yaml
+schedule_test2:
+  trigger:
+    hour: [10, 14, 18, 22] 
+```
+
+``yaml
+trigger:
+  interval:  7200       # every 2 hours (7200 seconds)
+```
+
+``yaml
+trigger:
+  random_intervals:
+    N: 24               # 24 times
+    min_spacing: 900     # Minimum 15 minutes apart
+    start: [10, 0]      # starting at 10:00
+    end": [22, 0]       # Ending at 22:00
+# If you use random intervals, talk to Richard first
+```
+
+## Types of questions
+
+
+
+
+
+# Old stuff - Everything below this point is old and should not be used (though may still work)
+
 ## Example of scheduling ESMs:
 ESMs can be scheduled in koota, however they should be in JSON. Please read the aware ESM documentation http://www.awareframework.com/esm/ where you will find the JSON form for each type of question (see ESM in practice section). 
 You can ask questions individually (like the first example "How many stars do you feel like answering?" or "schedule_id": "ask_stars" group) or in group (like the "How many stars do you want to answer?" and "answer yes or no randomly." or "schedule_id": "ask_random" example). Note that questions before each ```"type": "broadcast"``` will be asked together. 

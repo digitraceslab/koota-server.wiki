@@ -1,6 +1,8 @@
-Aware can be configured on the server-side, so that settings are sent to the app during a study.  These are set in the "Device Configuge" page on Koota (accessible from the device list, the same place where you link the device).  At the bottom of this page, you see an `AwareConfigForm` with an `Extra` box.  These settings are entered into that box.  When you save, make sure that you click the "Save" button on *that box*, not one of the other ones!
+Aware can be configured on the server-side, so that settings are sent to the app during a study.  These are set in the "Device Configure" page on Koota (accessible from the device list, the same place where you link the device).  At the bottom of this page, you see an `AwareConfigForm` with an `Extra` box.  These settings are entered into that box.  When you save, make sure that you click the "Save" button on *that box*, not one of the other ones!
 
-Settings are entered in JSON or YAML format.  But, the box presents things back as YAML format, which is slightly easier to edit by hand.
+Settings are entered in [JSON](https://en.wikipedia.org/wiki/JSON) or [YAML](https://en.wikipedia.org/wiki/YAML) format.  But, the box presents things back as YAML format, which is slightly easier to edit by hand.
+
+Android and iPhone have completely different apps.  In theory, they have the same general behavior, and accept a lot of the same config.  But nothing is guaranteed to be the same until it is tested - it usually works, but be cautious.
 
 ## List of settings
 The list of sensors and their accepted values can be found in the following lists (you have to do a bit of work to extract useful info from these):
@@ -15,91 +17,64 @@ In addition, documentation and explanation of the different options for ESM ques
 * `location_save_all`: if true, save all locations (otherwise, only send data that is different enough).  Note!  You also want `min_location_gps_accuracy=0` and `min_location_network_accuracy=0` or else you will also miss points.  These are not accuracy, but movement threshold!
 
 
-## Example of different sensors:
+## Example of different sensors
 The sensors can be configured according to the aforementioned lists. To set up a sensor, use the 
-``` "setting_name": value ``` syntax. You can configure different sensors by adding a comma.  An example is provided:
+``` "setting_name": value ``` syntax like below.  You can configure different sensors by adding a comma.  An example is provided:
 
-```
-{"aware_config":
-  {
-    "sensors": {
-        "status_battery": true,
-        "status_screen": true,
-        "status_location_gps": true,
-        "status_location_network": true
-    }
-  }
-}
+```yaml
+sensors:
+    status_battery: true
+    status_screen: true
+    status_location_gps: true
+    status_location_network: true
 ```
 
 Once you place something in the field, you can a) verify that it stayed there after you saved (otherwise you clicked the wrong button) and b) that you see the settings reflected in the config at the top of the page ("Your raw config is:"), otherwise you mis-typed something.
 
-Note: When you add values to the "Extra" freeform field, *everything* must be in an `aware_config` outer key just like you see above.  This is missing from some of the examples below.
-
-
 ## Geofence example
+```yaml
+sensors:
+    location_geofence: "60.166616,24.943245,300 rect,60.168959,24.947429,60.166457,24.952528"
+    
 ```
-{
-   "aware_config": {
-      "sensors": {
-         location_geofence: "60.166616,24.943245,300 rect,60.168959,24.947429,60.166457,24.952528"
-      }
-   }
-}
+or, for example, `location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,24.821774"`
 
-or, for example:
-location_geofence: "60.185222,24.821330,700 rect,60.171101,24.914507,60.160396,24.821774"
-
-```
-
-## Basic study config:
+## Basic study config
 This is an example of how a basic study configuration would look like. Please note the study configurations below ``` "aware_study":``` 
 
-```
-{
-    "aware_config": {
-        "sensors": {
-            "expiration_time": 600,
-            "frequency_accelerometer": 200000,
-            "frequency_applications": 30,
-            "frequency_bluetooth": 300,
-            "frequency_clean_old_data": 4,
-            "frequency_light": 60000000,
-            "frequency_location_gps": 1200,
-            "frequency_location_network": 1200,
-            "frequency_proximity": 60000000,
-            "frequency_webservice": 60,
-            "frequency_wifi": 600,
-            "min_gps_accuracy": 0,
-            "min_network_accuracy": 0,
-            "status_accelerometer": true,
-            "status_applications": true,
-            "status_battery": true,
-            "status_bluetooth": false,
-            "status_calls": true,
-            "status_communication": true,
-            "status_crashes": true,
-            "status_keyboard": false,
-            "status_light": true,
-            "status_location_gps": true,
-            "status_location_network": true,
-            "status_messages": true,
-            "status_notifications": true,
-            "status_proximity": true,
-            "status_screen": true,
-            "status_wifi": true,
-            "unlocked": false,
-            "webservice_wifi_only": true
-        }
-    },
-    "aware_study": {
-        "researcher_contact": "contact",
-        "researcher_first": "firstname",
-        "researcher_last": "lastname",
-        "study_description": "description here",
-        "study_name": "description"
-    }
-}
+```yaml
+sensors:
+    expiration_time: 600
+    frequency_accelerometer: 200000
+    frequency_applications: 30
+    frequency_bluetooth: 300
+    frequency_clean_old_data: 4
+    frequency_light: 60000000
+    frequency_location_gps: 1200
+    frequency_location_network: 1200
+    frequency_proximity: 60000000
+    frequency_webservice: 60
+    frequency_wifi: 600
+    min_gps_accuracy: 0
+    min_network_accuracy: 0
+    status_accelerometer: true
+    status_applications: true
+    status_battery: true
+    status_bluetooth: false
+    status_calls: true
+    status_communication: true
+    status_crashes: true
+    status_keyboard: false
+    status_light: true
+    status_location_gps: true
+    status_location_network: true
+    status_messages: true
+    status_notifications: true
+    status_proximity: true
+    status_screen: true
+    status_wifi: true
+    unlocked: false
+    webservice_wifi_only: true
 ```
 
 ## Example of scheduling ESMs:
